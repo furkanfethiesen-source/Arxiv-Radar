@@ -1,0 +1,161 @@
+name: Reusable arXiv Radar Report Pipeline
+
+on:
+  workflow_call:
+    inputs:
+      period:
+        description: 'Report period (weekly or monthly)'
+        required: true
+        type: string
+      dry_run:
+        description: 'Run without sending to Telegram or pushing state'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arxiv-radar-state
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      TECTONIC_VERSION: "0.15.0"
+      TECTONIC_SHA256: "dfb82876f2986862996e564fa507a9e576e0c1e3bee63c2c1bd677c2543e6407"
+      EMBEDDING_MODEL: "bge-small-en-v1.5"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.11.7"
+          enable-cache: true
+
+      - name: Install Python 3.11
+        run: uv python install 3.11
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Cache FastEmbed ONNX model
+        uses: actions/cache@v4
+        with:
+          path: .cache/fastembed
+          # Keyed on the embedding model only, so unrelated config edits keep the cache warm.
+          key: ${{ runner.os }}-fastembed-v1-${{ env.EMBEDDING_MODEL }}
+          restore-keys: |
+            ${{ runner.os }}-fastembed-v1-
+
+      - name: Cache Tectonic binary
+        id: tectonic-bin-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/bin/tectonic
+          key: ${{ runner.os }}-tectonic-bin-${{ env.TECTONIC_VERSION }}
+
+      - name: Cache Tectonic TeX packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/Tectonic
+          key: ${{ runner.os }}-tectonic-tex-${{ env.TECTONIC_VERSION }}-${{ hashFiles('src/arxiv_radar/templates/digest_bulletin.tex.j2') }}
+          restore-keys: |
+            ${{ runner.os }}-tectonic-tex-${{ env.TECTONIC_VERSION }}-
+
+      - name: Install Tectonic (LaTeX PDF engine)
+        if: steps.tectonic-bin-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          if [ ! -x "$HOME/.local/bin/tectonic" ]; then
+            archive="tectonic-${TECTONIC_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+            curl --proto '=https' --tlsv1.2 -fsSL -o "$archive" \
+              "https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%40${TECTONIC_VERSION}/${archive}"
+            if [ -n "${TECTONIC_SHA256}" ]; then
+              echo "${TECTONIC_SHA256}  ${archive}" | sha256sum -c -
+            else
+              echo "::warning::TECTONIC_SHA256 not set; skipping checksum verification."
+            fi
+            tar -xzf "$archive" tectonic
+            mv tectonic "$HOME/.local/bin/tectonic"
+            chmod +x "$HOME/.local/bin/tectonic"
+            rm -f "$archive"
+          fi
+
+      - name: Add Tectonic to PATH
+        run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Run arXiv scan and update history
+        id: scan
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            uv run arxiv-scan --dry-run --no-per-paper
+          else
+            uv run arxiv-scan --send --no-per-paper
+          fi
+
+      - name: Generate and deliver report (PDF + Markdown -> Telegram)
+        env:
+          REPORT_PERIOD: ${{ inputs.period }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            uv run arxiv-digest --period "$REPORT_PERIOD" --dry-run
+          else
+            uv run arxiv-digest --period "$REPORT_PERIOD" --pdf
+          fi
+
+      - name: Upload PDF and Markdown report artifacts
+        if: success() && inputs.dry_run != true
+        uses: actions/upload-artifact@v4
+        with:
+          name: arxiv-radar-${{ inputs.period }}-report
+          path: |
+            output/digests/*.pdf
+            output/digests/*.md
+          retention-days: 90
+          if-no-files-found: ignore
+
+      - name: Commit and push updated state & heartbeat
+        if: success() && inputs.dry_run != true
+        env:
+          REPORT_PERIOD: ${{ inputs.period }}
+        run: |
+          mkdir -p data
+          date -u +"%Y-%m-%dT%H:%M:%SZ ($REPORT_PERIOD)" > data/last_run.txt
+          scripts/commit_state.sh "chore: update arXiv Radar state & heartbeat ($REPORT_PERIOD) [skip ci]" \
+            data/seen_ids.json data/notified_history.json data/last_run.txt
+
+      # If digest/delivery failed after a successful scan, still persist scan state so papers aren't lost.
+      - name: Persist scan state on downstream failure
+        if: failure() && steps.scan.outcome == 'success' && inputs.dry_run != true
+        run: |
+          scripts/commit_state.sh "chore: persist arXiv Radar scan state after downstream failure [skip ci]" \
+            data/seen_ids.json data/notified_history.json
+
+      - name: Notify Telegram on workflow failure
+        if: failure() && inputs.dry_run != true
+        env:
+          REPORT_PERIOD: ${{ inputs.period }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              -d "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=⚠️ arXiv Radar (${REPORT_PERIOD}) workflow failed. Inspect logs: ${RUN_URL}" || true
+          fi

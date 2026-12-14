@@ -1,0 +1,24 @@
+name: Weekly arXiv Radar Report
+
+on:
+  schedule:
+    # Every Monday at 06:00 UTC (09:00 Europe/Istanbul)
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (no Telegram delivery or state push)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  weekly:
+    uses: ./.github/workflows/_report.yml
+    with:
+      period: weekly
+      dry_run: ${{ inputs.dry_run || false }}
+    secrets: inherit

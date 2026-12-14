@@ -1,0 +1,25 @@
+name: Monthly arXiv Radar Report
+
+on:
+  schedule:
+    # 1st day of every month at 06:30 UTC (09:30 Europe/Istanbul)
+    # Offset 30 minutes from weekly report to avoid overlap when the 1st is a Monday
+    - cron: '30 6 1 * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (no Telegram delivery or state push)'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  monthly:
+    uses: ./.github/workflows/_report.yml
+    with:
+      period: monthly
+      dry_run: ${{ inputs.dry_run || false }}
+    secrets: inherit
