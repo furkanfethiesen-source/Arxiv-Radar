@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+
+% Core Packages
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{textcomp}
+\renewcommand{\contentsname}{Table of Contents}
+
+% Page Layout
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{parskip}
+
+% Colors and Boxes
+\usepackage{xcolor}
+\definecolor{arxivred}{HTML}{B31B1B}
+\definecolor{sectionblue}{HTML}{2C3E50}
+\definecolor{scorehigh}{HTML}{27AE60}
+\definecolor{scoremedium}{HTML}{E67E22}
+\definecolor{profilebg}{HTML}{ECF0F1}
+\definecolor{lightgray}{HTML}{F8F9FA}
+
+\usepackage{tcolorbox}
+
+% Tables and Lists
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{enumitem}
+
+% Section Headings
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{sectionblue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries\color{sectionblue}}{\thesubsection}{1em}{}
+
+% Hyperlinks (keep last)
+\usepackage[colorlinks=true,linkcolor=sectionblue,urlcolor=arxivred,citecolor=blue]{hyperref}
+
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{sectionblue}{arXiv Radar << report_title >>}}
+\fancyhead[R]{\small\textcolor{sectionblue}{<< period_label >>}}
+\fancyfoot[L]{\small\textcolor{gray}{arXiv Radar v0.1.0}}
+\fancyfoot[C]{\small Page \thepage/\pageref{LastPage}}
+\fancyfoot[R]{\small\textcolor{gray}{<< generation_date >> UTC}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+\begin{titlepage}
+    \centering
+    \vspace*{3cm}
+
+    {\Huge\bfseries\color{arxivred} arXiv Radar\par}
+    \vspace{0.5cm}
+    {\LARGE << report_title >>\par}
+    \vspace{2cm}
+    {\Large\bfseries << period_label >>\par}
+
+    \vspace{3cm}
+
+    \begin{tcolorbox}[
+        colback=profilebg,
+        colframe=sectionblue,
+        title={\textbf{Bulletin Summary}},
+        width=0.85\textwidth,
+        arc=4mm,
+        boxrule=1pt
+    ]
+        \textbf{Total Papers Analyzed:} << papers|length >>\\[3mm]
+        \textbf{Subjects Covered:}
+        <% for profile in profiles %>
+            << profile >><% if not loop.last %>, <% endif %>
+        <% endfor %>\\[3mm]
+        \textbf{Similarity Score Range:} << score_min >>\% --- << score_max >>\%\\[3mm]
+        \textbf{Generated At:} << generation_date >> (UTC)
+    \end{tcolorbox}
+
+    \vfill
+    {\small\textcolor{gray}{Generated automatically by the arXiv Radar autonomous literature monitoring pipeline.}}
+\end{titlepage}
+
+% ==========================================
+% TABLE OF CONTENTS
+% ==========================================
+\tableofcontents
+\newpage
+
+% ==========================================
+% SECTION 1: METHODOLOGY TRENDS
+% ==========================================
+\section{Methodology Trends}
+<< sections.trends >>
+
+% ==========================================
+% SECTION 2: COMPARATIVE ANALYSIS
+% ==========================================
+\section{Comparative Analysis}
+<< sections.comparison >>
+
+% ==========================================
+% SECTION 3: CRITICAL PAPER PICKS
+% ==========================================
+\section{Critical Paper Picks}
+<< sections.critical >>
+
+% ==========================================
+% SECTION 4: PAPER CATALOGUE BY SUBJECT
+% ==========================================
+\section{Paper Catalogue by Subject}
+
+This section lists all selected papers grouped by research subject.
+
+<% for profile_group in papers_by_profile %>
+\subsection{<< profile_group.profile_name >>}
+
+<% for paper in profile_group.papers %>
+\begin{tcolorbox}[
+    colback=lightgray,
+    colframe=arxivred!80,
+    title={\small\textbf{<< paper.title >>}},
+    arc=2mm,
+    boxrule=0.5pt,
+    left=4mm,
+    right=4mm,
+    top=2mm,
+    bottom=2mm
+]
+    \begin{tabular}{@{}ll}
+        \textbf{arXiv ID:}    & \href{<< paper.raw_entry_id >>}{<< paper.arxiv_id >>} \\
+        \textbf{Category:}    & << paper.primary_category >> \\
+        \textbf{Subject:}     & << paper.profile_name >> \\
+        \textbf{Similarity:}  & << paper.score_display >> \\
+        \textbf{Published:}   & << paper.published >> \\
+    \end{tabular}
+
+    \vspace{3mm}
+    \textbf{Abstract:} << paper.summary_short >>
+
+    \vspace{2mm}
+    {\small \textbf{PDF:} \href{<< paper.raw_pdf_url >>}{<< paper.raw_pdf_url >>}}
+\end{tcolorbox}
+\vspace{2mm}
+<% endfor %>
+<% endfor %>
+
+\end{document}
