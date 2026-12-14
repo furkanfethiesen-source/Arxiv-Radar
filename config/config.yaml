@@ -1,0 +1,75 @@
+fetcher:
+  max_results: 750
+  page_size: 200
+  delay_seconds: 4.0
+  days_back: 7
+  max_retries: 4
+  backoff_factor: 2.0
+  user_agent: "arxiv-radar/0.1.0 (autonomous research digest)"
+
+embedding:
+  model_name: "BAAI/bge-small-en-v1.5"
+  cache_dir: ".cache/fastembed"
+
+profiles:
+  scientific_industrial_ml:
+    name: "Scientific and Industrial ML"
+    categories:
+      - "cs.LG"
+      - "stat.ML"
+      - "physics.data-an"
+      - "cs.AI"
+    similarity_threshold: 0.65
+    top_k: 5
+    embedding_path: "data/profiles/scientific_industrial_ml.npy"
+    seed_texts:
+      - "Machine learning applications in scientific computing, industrial processes, surrogate modeling, and physics-informed neural networks (PINNs)."
+      - "Predictive maintenance, industrial sensor anomaly detection, and optimization of engineering processes with deep learning."
+
+  control_avionics:
+    name: "Control Systems / Avionics"
+    categories:
+      - "eess.SY"
+      - "cs.SY"
+      - "cs.RO"
+    similarity_threshold: 0.65
+    top_k: 5
+    embedding_path: "data/profiles/control_avionics.npy"
+    seed_texts:
+      - "Flight control systems, avionics architecture, unmanned aerial vehicle (UAV) guidance, navigation, and telemetry."
+      - "Robust adaptive control, state estimation, fault detection in aerospace and mission-critical embedded control systems."
+
+scorer:
+  observation_mode: true
+
+state:
+  seen_ids_path: "data/seen_ids.json"
+  history_path: "data/notified_history.json"
+  retention_days: 90
+  history_top_n: 20
+
+notifier:
+  channel: "telegram"
+  telegram:
+    bot_token_env: "TELEGRAM_BOT_TOKEN"
+    chat_id_env: "TELEGRAM_CHAT_ID"
+  per_paper_messages: false
+
+digest:
+  enabled: true
+  provider: "groq"
+  model_name: "openai/gpt-oss-120b"
+  api_key_env: "GROQ_API_KEY"
+  fallback_provider: "gemini"
+  fallback_model_name: "gemini-2.5-flash"
+  fallback_api_key_env: "GEMINI_API_KEY"
+  max_papers: 15
+  days_back: 30
+  pdf_enabled: true
+  pdf_output_dir: "output/digests"
+  pdf_template: "digest_bulletin"
+  periods:
+    weekly:
+      max_papers_per_profile: 8
+    monthly:
+      max_papers_per_profile: 15
