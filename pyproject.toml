@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "arxiv-radar"
+version = "0.1.0"
+description = "Otonom ve semantik arXiv literatür takip radarı"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "arxiv>=2.1.0",
+    "fastembed>=0.4.0",
+    "numpy>=1.24.0",
+    "pyyaml>=6.0",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.6.0",
+    "groq>=1.7.0",
+    "google-genai>=2.23.0",
+    "Jinja2>=3.1.0",
+]
+
+[project.scripts]
+arxiv-radar = "arxiv_radar.cli:main"
+arxiv-scan = "arxiv_radar.pipeline:main"
+arxiv-digest = "arxiv_radar.digest:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# Explicit rule set so local and CI results are identical regardless of user-level ruff config.
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "integration: tests requiring external tools (LaTeX engine) or network",
+]
