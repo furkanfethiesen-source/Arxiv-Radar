@@ -883,6 +883,8 @@ def main() -> None:
         )
     except Exception as e:
         logger.error(f"Digest failed: {e}")
+        if os.getenv("GITHUB_ACTIONS") == "true":
+            print(f"::error::Digest failed: {e}", file=sys.stderr)
         sys.exit(1)
 
 

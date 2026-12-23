@@ -398,6 +398,8 @@ def main() -> None:
         )
     except Exception as e:
         logger.error(f"Pipeline failed: {e}")
+        if os.getenv("GITHUB_ACTIONS") == "true":
+            print(f"::error::Pipeline failed: {e}", file=sys.stderr)
         sys.exit(1)
 
 
