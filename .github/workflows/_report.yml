@@ -30,10 +30,31 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Validate required secrets (preflight)
+        if: inputs.dry_run != true
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          missing=0
+          if [ -z "$GROQ_API_KEY" ] && [ -z "$GEMINI_API_KEY" ]; then
+            echo "::error::Missing LLM API key: configure GROQ_API_KEY and/or GEMINI_API_KEY in Repository Secrets."
+            missing=1
+          fi
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "::error::Missing Telegram credentials: configure TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Repository Secrets."
+            missing=1
+          fi
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v8
         with:
           version: "0.11.7"
           enable-cache: true
@@ -45,7 +66,7 @@ jobs:
         run: uv sync --frozen
 
       - name: Cache FastEmbed ONNX model
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: .cache/fastembed
           # Keyed on the embedding model only, so unrelated config edits keep the cache warm.
@@ -55,13 +76,13 @@ jobs:
 
       - name: Cache Tectonic binary
         id: tectonic-bin-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.local/bin/tectonic
           key: ${{ runner.os }}-tectonic-bin-${{ env.TECTONIC_VERSION }}
 
       - name: Cache Tectonic TeX packages
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: ~/.cache/Tectonic
           key: ${{ runner.os }}-tectonic-tex-${{ env.TECTONIC_VERSION }}-${{ hashFiles('src/arxiv_radar/templates/digest_bulletin.tex.j2') }}
@@ -98,9 +119,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
-            uv run arxiv-scan --dry-run --no-per-paper
+            uv run --frozen arxiv-scan --dry-run --no-per-paper
           else
-            uv run arxiv-scan --send --no-per-paper
+            uv run --frozen arxiv-scan --send --no-per-paper
           fi
 
       - name: Generate and deliver report (PDF + Markdown -> Telegram)
@@ -113,14 +134,14 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           if [ "$DRY_RUN" = "true" ]; then
-            uv run arxiv-digest --period "$REPORT_PERIOD" --dry-run
+            uv run --frozen arxiv-digest --period "$REPORT_PERIOD" --dry-run
           else
-            uv run arxiv-digest --period "$REPORT_PERIOD" --pdf
+            uv run --frozen arxiv-digest --period "$REPORT_PERIOD" --pdf
           fi
 
       - name: Upload PDF and Markdown report artifacts
         if: success() && inputs.dry_run != true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: arxiv-radar-${{ inputs.period }}-report
           path: |
@@ -130,6 +151,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Commit and push updated state & heartbeat
+        id: commit_state
         if: success() && inputs.dry_run != true
         env:
           REPORT_PERIOD: ${{ inputs.period }}
@@ -141,7 +163,7 @@ jobs:
 
       # If digest/delivery failed after a successful scan, still persist scan state so papers aren't lost.
       - name: Persist scan state on downstream failure
-        if: failure() && steps.scan.outcome == 'success' && inputs.dry_run != true
+        if: failure() && steps.scan.outcome == 'success' && steps.commit_state.outcome != 'failure' && inputs.dry_run != true
         run: |
           scripts/commit_state.sh "chore: persist arXiv Radar scan state after downstream failure [skip ci]" \
             data/seen_ids.json data/notified_history.json
