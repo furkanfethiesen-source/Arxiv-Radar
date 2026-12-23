@@ -30,11 +30,13 @@ fi
 git commit -m "$message"
 
 for attempt in 1 2 3; do
-  if git pull --rebase origin "$branch" && git push origin "HEAD:$branch"; then
+  if git pull --rebase --autostash origin "$branch" && git push origin "HEAD:$branch"; then
     echo "State pushed to $branch."
     exit 0
   fi
-  echo "Push attempt $attempt failed; retrying in $((attempt * 5))s..." >&2
+  echo "Push attempt $attempt failed; working tree status:" >&2
+  git status --short >&2 || true
+  echo "Retrying in $((attempt * 5))s..." >&2
   sleep $((attempt * 5))
 done
 
