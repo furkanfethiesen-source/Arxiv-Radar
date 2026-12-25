@@ -1,0 +1,621 @@
+[
+  {
+    "arxiv_id": "2612.35431",
+    "title": "Simultaneous Estimation and Uncertainty Quantification for Physics-Constrained Machine Learning using Variational Inference",
+    "summary": "Physics-constrained machine learning (PCML) models embed physical knowledge into machine learning models to improve data efficiency, generalizability, and consistency. Quantifying the uncertainty of these models is critical for control, experimental design, and process design, but is challenging because such models embed neural networks (NNs) within complex physical structures. We propose a variational inference (VI) framework for PCML models (VI-PCML) that simultaneously estimates parameters and quantifies their uncertainty through a single optimization problem (a stochastic programming problem) that enforces the physics exactly for different parameter realizations. We also present a second-order method that solves a sequence of sample average approximations of the VI problem using a trust-region algorithm. We demonstrate the framework on a microkinetic model for CO oxidation, a continuous stirred-tank reactor, a membrane filtration process, and a vapor-liquid equilibrium model; here, the NNs learn unknown kinetic, fouling, and thermodynamic relations. We show that the second-order method converges in all case studies and requires about 27 times less computing time than the first-order Adam method on the same sample sets. We also find that VI-PCML recovers the physical parameters in the presence of NN closures, whereas incorrect physics lead to biased and overconfident posteriors, and that quantifying the uncertainty of the NN components remains challenging.",
+    "similarity_score": 0.7967,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "stat.ML",
+    "categories": [
+      "stat.ML",
+      "cs.LG",
+      "eess.SY",
+      "math.OC"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.35431v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35431v1"
+  },
+  {
+    "arxiv_id": "2612.38756",
+    "title": "SVPINO: A Sensor-layout Variable Physics-informed Neural Operator for Spatial-temporal Electric Field Reconstruction",
+    "summary": "Reconstruction of electric fields plays an important role in the analysis, diagnosis, and monitoring of electromagnetic systems and especially in the characterization of their electromagnetic compatibility. Recovering the full field only from sparse measurements is challenging due to the limited sensor information and the complex spatial-temporal dynamics of physical fields. Recently, neural operator based models have been successfully applied in reconstruction problems of physical fields. However, existing methods usually rely on a fixed sensor layout and may lead to large errors on unseen sensor layouts, while retraining for each new sensor layout is computationally expensive and often impractical. Recent studies have explored neural operators for varying sensor configurations, but training them using sparse measurements data from only a limited number of sensor layouts remains challenging due to the lack of information to achieve generalization to unseen layouts. To this end, we propose a sensor-layout variable physics-informed neural operator (SVPINO), which can handle sparse measurements from varying sensor layouts. The proposed SVPINO, primarily formulated for electric field reconstruction, encodes the measurements and corresponding spatial-temporal coordinates into latent representations, which are then fused by a permutation-invariant attention based aggregation mechanism. To achieve training with sparse measurements from a single sensor layout, we propose a physics-consistent data augmentation process that generates pseudo-measurements. When the pseudo-measurements are taken as the input of the SVPINO, the model is constrained to satisfy the measurements and underlying physics by minimizing physics-consistent data augmentation loss functions. The effectiveness of SVPINO is demonstrated in various numerical cases the results.",
+    "similarity_score": 0.7905,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38756v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38756v1"
+  },
+  {
+    "arxiv_id": "2612.34471",
+    "title": "Uncertainty-Aware and Risk-Controlled Identification of Abnormal Parametric Changes in Space Launcher Electrical Valve Actuators",
+    "summary": "In the context of health monitoring for the next generation of reusable space launchers, this work presents an uncertainty-aware method for detecting and diagnosing off-nominal parameter variations in the electrical system that drives engine valves. The study relies on data generated from a physics-based model, where deviations of nine key parameters simulate realistic faults and degradations. The proposed pipeline combines domain-driven segmentation to isolate valve-motion intervals, automated statistical feature extraction, and multiclass gradient-boosting-based classification, together with out-of-distribution detection using an isolation forest. To enable uncertainty-aware decisions with user-defined confidence levels, all predictive stages are calibrated through a learn-then-test risk-control framework, providing finite-sample guarantees for out-of-distribution rejection, fault detection, and diagnosis via prediction sets. Numerical results on the available data demonstrate the effectiveness of the pipeline and an improvement over our previously published approach. However, a class-separability analysis reveals intrinsic limitations of the available signals for near-nominal fault classes, underscoring the need for improved observability or alternative modeling assumptions in future real-data deployments.",
+    "similarity_score": 0.7902,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "eess.SY"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.34471v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.34471v1"
+  },
+  {
+    "arxiv_id": "2612.39727",
+    "title": "A harness for evaluating coding agents that build surrogate models",
+    "summary": "Common engineering tasks, such as optimization and uncertainty quantification, require a large number of forward model solves and are often infeasible for expensive simulators. Approximating these simulators with machine learning surrogates pays the cost of training upfront to create an approximate model that computes a forward solve in milliseconds. Powerful reasoning large language models with coding agent software, such as Codex and Claude Code, provide the foundation to automate time-intensive scientific machine learning tasks. Evaluation of these agents needs careful consideration and formalism since an agent may choose to read its grader, reuse earlier work or score itself on data of its own choosing. Our contribution is a harness for agentic surrogate modeling, the fixed code around the agent, which we define mathematically using the category-theoretic formalism Harn. The definition states what is frozen for a fair evaluation and what may change. The task, the time limit, the isolation of each session and grading on a test set the agent never sees are frozen, and only the tooling given to the agent may change. We apply the harness to ten surrogate problems that range from tabular datasets to PDE solves. We use three levels of tooling, namely a bare coding agent, a guided agent with skills that encode surrogate modeling knowledge, and a planning agent that also has planning tools. Each problem is run ten times at each level, so that reliability is reported as a pass rate with a stated credibility. The agents deliver a passing surrogate model in 283 of the 300 sessions. Under this harness we find that coding agents are ready to take over the model-building part of the scientific machine learning expert's role on most of the problems we pose.",
+    "similarity_score": 0.7792,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.CE",
+    "categories": [
+      "cs.CE",
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.39727v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39727v1"
+  },
+  {
+    "arxiv_id": "2612.37983",
+    "title": "Deep learning for continuous lead-time prediction of thermoacoustic instabilities in an annular combustor",
+    "summary": "This paper introduces a deep-learning approach for forecasting thermoacoustic instability (TAI) onset as a continuous lead-time regression problem from raw pressure signals. Rather than detecting instability or predicting its occurrence at a fixed future horizon, the proposed framework estimates the remaining time-to-onset directly from short windows of multi-sensor pressure data. The models are trained on synthetic trajectories generated by a stochastic reduced-order model of an annular combustor and are evaluated zero-shot on experimental ramp data using three pressure sensor channels. Two sequence models are considered under the same protocol: a transformer and a long short-term memory (LSTM) network. Training and evaluation are performed on the final 2 s before onset. Quantitative evaluation on 13 experimental ramps shows that deep sequential models trained exclusively on synthetic annular reduced-order trajectories retain predictive value under zero-shot transfer to experimental combustor data. These results indicate that pre-onset structure learned from ROM-generated signals generalizes to experimental systems and supports ROM-based training as a viable route toward continuous lead-time forecasting of thermoacoustic instability.",
+    "similarity_score": 0.7774,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.CE",
+    "categories": [
+      "cs.CE",
+      "cs.LG",
+      "physics.flu-dyn"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.37983v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37983v1"
+  },
+  {
+    "arxiv_id": "2612.38200",
+    "title": "Causal Zero-Shot State Estimation for Irregular Multivariate Time Series",
+    "summary": "Industrial sensor networks rarely produce synchronized, regularly sampled data. Channels report at different rates, on events or with delays, so at any moment only some sensors hold a current reading. Most forecasting models, however, expect a fully observed input on a regular grid. Mapping the readings onto a grid requires choices that change what a downstream model sees, and interpolation reads values that arrive later, which rules it out online. We propose to treat causal state estimation as an explicit intermediate task: at every event time, estimate the current value of every channel from the readings available up to that time only. Our framework is a causal estimator that embeds each reading by its value, summarizes each channel's recent readings and lets the channels exchange information through attention. Pre-trained once on a synthetic corpus of controlled and autonomous dynamical systems, it is applied to real systems without further training. To compare it with Time-Series Foundation Models (TSFMs), we recast state estimation as a forecasting problem with covariates; our estimator attains a lower mean squared error (MSE) and continuous ranked probability score (CRPS) than these models on all four public benchmark systems we evaluate, although they are orders of magnitude larger. Filling the missing history of four TSFMs with our causal estimates lowers their CRPS in 14 of 16 model-system pairs without retraining them, and a small read-out trained on the frozen estimator forecasts more accurately than every zero-shot TSFM on three of the four systems.",
+    "similarity_score": 0.7759,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38200v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38200v1"
+  },
+  {
+    "arxiv_id": "2612.38964",
+    "title": "The Impact of Performance Variability on Neural Network Evaluation and its Implications for Model Design",
+    "summary": "Randomness in neural network training, arising from initialization, data shuffling and stochastic optimization, leads to considerable variability in performance across runs. This study quantifies what that variability costs when design decisions rest on single runs. Drawing on measurement theory, it treats model evaluation as a process subject to uncertainty, where characterizing the distribution of outcomes is as important as reporting point estimates. More than 12,000 training runs are analyzed, in image classification (MNIST) and object detection with YOLOv8 (KAIST and LLVIP multispectral datasets), with Monte Carlo and Bootstrap simulations, analyses of variance and reliability analyses. Results show that: (1) sequential ablation studies based on single runs missed the best configuration in 33% to 56% of the simulated cases, depending on the starting point; (2) the consistency of each seed across conditions is near zero, so sharing seeds between conditions hardly makes their comparison more precise; (3) overlapping performance distributions can lead to model misranking with probabilities of up to 31% in the examples shown; and (4) when the same seeds are re-trained on different GPU architectures and software stacks, distribution-level statistics such as the 90th percentile are reproduced within 0.07 accuracy points, whereas single runs are not. These findings support experimental protocols that reduce threats to conclusion validity: repeated runs, controlled variables, statistical characterization and transparent reporting of variance. The 90th percentile of repeated runs, which does not grow with their number, is proposed as the reference for comparisons, together with practical guidelines and a reporting checklist.",
+    "similarity_score": 0.7729,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38964v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38964v1"
+  },
+  {
+    "arxiv_id": "2612.40341",
+    "title": "Semantically aligned fault diagnosis from PFMEA to sensor observations",
+    "summary": "Process failure mode and effects analysis (PFMEA) is a central quality management artifact in manufacturing, yet its failure descriptions are typically decoupled from sensor observations. We address this gap by proposing SAFD, a semantically aligned fault-diagnosis method that maps PFMEA failure records to sensor data clusters using a large language model-based agent. SAFD has four steps: (1) hypothesis generation from PFMEA, (2) feature extraction, (3) unsupervised clustering, and (4) hypothesis-cluster matching. The resulting alignment yields three diagnostic states: matched, ghost, and silent. We validate SAFD on a public bearing-fault benchmark and a live industrial laser-welding process.",
+    "similarity_score": 0.7713,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.AI",
+    "categories": [
+      "cs.AI",
+      "cs.CE"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.40341v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40341v1"
+  },
+  {
+    "arxiv_id": "2612.35346",
+    "title": "Agentic AI in System Identification: An Extensive Benchmark Study",
+    "summary": "Agents based on large language models are increasingly used to automate scientific workflows, from literature review to experimentation and data analysis. In system identification, the recently developed Autonomous System Identification Agent (ASIA) has shown promise in automating the design and training of dynamical models. This paper assesses the versatility of ASIA across ten benchmark problems from the Nonlinear Benchmark repository using a fixed search protocol and computational budget. For each benchmark, ASIA adapts its search strategy, proposing architectures and training procedures that range from physics-informed and grey-box models to black-box neural networks. The resulting models achieve performance competitive with the state of the art on nearly all benchmarks, demonstrating ASIA's ability to address heterogeneous nonlinear system identification problems.",
+    "similarity_score": 0.7695,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.AI",
+    "categories": [
+      "cs.AI",
+      "eess.SY"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.35346v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35346v1"
+  },
+  {
+    "arxiv_id": "2612.37870",
+    "title": "Order or Not: TabPFN in Mixed-Variable Bayesian Optimization for Engineering Design",
+    "summary": "Bayesian optimization (BO) uses surrogate models to reduce the number of expensive evaluations in engineering design. These problems combine continuous geometry with ordered catalog levels or unordered material and component choices, but the benefit of pretrained tabular surrogates in these mixed spaces remains unclear. We compare frozen TabPFN and Gaussian process (GP) surrogates across 13 configurations on 33 analytical benchmarks: 8 ordinal engineering, 4 new categorical engineering and 21 synthetic problems. The categorical engineering constructions add material, cross-section or head-type choices to established design formulations. Each configuration is evaluated with 10 seeds and 200 sequential evaluations after initialization, using plain, trust-region or HEBO search. We assess the recorded benchmark penalty responses through shared empirical targets, paired final responses and problem-level uncertainty. Under plain search, TabPFN reaches the ordinal engineering target in 43 of 80 runs, compared with 25 for GP, and finishes with a lower response in 50 paired runs, versus 6 GP wins and 24 ties. Within HEBO, the corresponding target counts are 62 and 50, although the advantage depends on target construction and problem composition. On categorical engineering, each HEBO configuration improves the final response over its plain counterpart in 38 of 40 runs, while the surrogate preference remains unresolved. These results identify where TabPFN helps on the tested suite and show why surrogate choice must be assessed together with the search configuration. The benchmark constructions and evaluation protocol support further mixed-variable engineering comparisons.",
+    "similarity_score": 0.7682,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "math.OC"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.37870v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37870v1"
+  },
+  {
+    "arxiv_id": "2612.38372",
+    "title": "Joint neural operator for efficient geothermal forecasting and inference under uncertainty",
+    "summary": "Reliable geothermal development requires forecasts of heat extraction and pressure buildup under uncertain permeability, but high-fidelity multiphysics simulations make ensemble analysis costly. Here we introduce GeoUNO, a neural operator for joint temperature-pressure forecasting, inference and design under uncertainty. We evaluate GeoUNO on synthetic two-dimensional test scenarios representative of deep geothermal conditions in central New York State. Over the full 10-year trajectory, GeoUNO achieves average RMSEs of 0.336 K for temperature and 0.432 MPa for pressure. Both are the lowest among eight models trained under a common protocol. We then compare monitoring strategies in 24 reservoirs. Combining local permeability measurements with four years of temperature and pressure observations at 17 locations reduces the mean 10-year field RMSE by 97% for pressure and 45% for temperature relative to the geologic prior. Under fixed operating conditions, most of the improvement in pressure forecasts comes within the early stage of monitoring. Temperature forecasts continue to improve with longer records and depend on whether sensors sample the region cooled by injection. In a multiwell array, uncertainty-guided placement yields more accurate forecasts of cooling near the producer than space-filling placement, despite a less accurate permeability map overall.",
+    "similarity_score": 0.767,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "physics.app-ph",
+      "physics.geo-ph"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38372v2",
+    "pdf_url": "https://arxiv.org/pdf/2612.38372v2"
+  },
+  {
+    "arxiv_id": "2612.37991",
+    "title": "Learning When to Stop: A Convergence-Predictor Cascade with Cold-Start Exits for Industrial Active Learning",
+    "summary": "Industrial text-classification fleets are built and maintained through an active-learning loop that solicits human labels until a stopping rule declares the model converged. The deployed rule, a windowed entropy-stability rule, cannot fire until several labeling iterations have elapsed, so every session pays a fixed labeling cost even when the model is stable from the outset. We replace this rule with a learned per-iteration convergence predictor, trained offline on logged sessions with hindsight pseudo-labels, combined with a survival-style evidence accumulator and a plateau fallback. The resulting three-stage cascade can stop at any iteration, including iteration 0, and is strictly additive: in deployment it can only stop a session earlier than the existing rule, never later. Evaluated retrospectively on 351 logged sessions, the cascade cuts per-session human labeling effort by an expected 66% while keeping both false-stop risk and downstream-metric risk within tolerance, and it makes cold-start exits that no windowed rule can make. In an incremental deployment in our classifier-authoring pipeline, covering more than 100 classifiers so far, the cascade has reduced labeling effort by 79%.",
+    "similarity_score": 0.7655,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.37991v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37991v1"
+  },
+  {
+    "arxiv_id": "2612.38722",
+    "title": "Robust Operator Learning under Realistic Noise",
+    "summary": "Neural operators are transforming scientific computing, promising to compress hours of numerical simulation into milliseconds of inference across fluid dynamics, climate science, and biomedicine. Yet this promise quietly assumes something real instruments rarely deliver: clean, perfectly measured data. Sensor faults, motion artifacts, and environmental interference corrupt real measurements with heavy-tailed, spatially or temporally correlated noise. Here we show that robustness does not have to come at a higher computational or pre-processing cost. By training an operator to match the distribution of a batch of predictions to the distribution of their noisy targets, rather than forcing each individual prediction to fit its own possibly corrupted label, we obtain neural operators that are robust to realistic noise by design, without a separate denoising stage, an architectural change, or access to clean reference data. A first-order perturbation theory explains why: each distributional metric propagates noise through its own influence operator, so which one is most robust depends on the data geometry of each problem. Tested across three domains as different as turbulent fluid flow fields, cardiovascular hemodynamic signals, and electrical grid time series, the proposed approach turns brittle surrogate models into stable ones, cutting test error by up to 30\\% under heavy-tailed noise while remaining broadly competitive with standard training on clean data. As neural operators move from benchmarks into real instruments and clinics, this offers a simple, architecture-agnostic approach for making them trustworthy.",
+    "similarity_score": 0.7652,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "stat.ML"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38722v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38722v1"
+  },
+  {
+    "arxiv_id": "2612.38073",
+    "title": "Characterizing task-dependent reservoir performance with Koopman-based descriptors",
+    "summary": "Reservoir computing requires sufficiently rich dynamics, but increasing dynamical complexity does not necessarily improve performance. Quantifying task-relevant complexity is therefore important for understanding and comparing different reservoirs. We propose two complementary descriptors derived using kernel extended dynamic mode decomposition with a Nyström approximation: angular-frequency entropy $H_ω$, measuring frequency diversity in the approximate spectrum, and retained rank $r_{\\mathrm{ret}}$, measuring the effective dimension of the resolved kernel feature space. We investigate their relationships with performance through numerical parameter sweeps of a mixed echo state network and an optoelectronic oscillator reservoir model on Mackey--Glass, Lorenz, Rössler, and tenth-order nonlinear autoregressive moving-average (NARMA10) tasks. We find that high-performing reservoirs exhibit characteristic, task-dependent combinations of effective feature dimension and temporal-frequency diversity. Across both reservoir models, good performance is associated with task-specific ranges of these descriptors, rather than with a general trend toward higher rank or greater frequency diversity.",
+    "similarity_score": 0.7648,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38073v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38073v1"
+  },
+  {
+    "arxiv_id": "2612.33580",
+    "title": "Control Safety-driven Fast Neural Architecture Search",
+    "summary": "A racing car estimates its distance to the left wall, the width of the track and its heading from one laser scan. If the three neural networks that produce these estimates must share a fixed memory budget, which one should be largest? The controller may be particularly sensitive to a heading error, yet the accuracy of a proposed heading network will be known only after training. We explain how Spectral-Perturbation Neural Architecture Search (SP-NAS) uses this observation to narrow the search for perception networks in a cyber-physical system. We derive a local sensitivity measure from the feedback dynamics and use it to rank the quantities to be estimated. When assigning target sizes, we use parameter count as a proxy for the prediction accuracy we expect after sufficient training. We show when this heuristic agrees with minimizing a weighted prediction error and why the two can give different allocations. Within the resulting size limits, we train candidate networks briefly and rank them by how closely the simulated vehicle follows the centerline. We then retrain the selected architectures with a longer schedule. Across five budgets and six held-out F1TENTH circuits, the mean cross-track root mean square error fell by $13.6\\%$ to $25.1\\%$ relative to a joint search constrained only by the total budget and by $13.1\\%$ to $29.5\\%$ relative to hand-designed networks. Worked examples explain how the timing, bias and correlation of perception errors affect the choice of an allocation.",
+    "similarity_score": 0.764,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "cs.LG"
+    ],
+    "published": "2026-12-20",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.33580v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.33580v1"
+  },
+  {
+    "arxiv_id": "2612.38488",
+    "title": "CONTRA-KD: Continuous Trajectory Alignment for Knowledge Distillation",
+    "summary": "While Knowledge Distillation (KD) enables efficient compression of LLMs, current methods focus on matching discrete layer outputs, which fails to capture the continuous, dynamic nature of feature evolution within these models. We propose CONTRA-KD, a new paradigm for KD that reframes the process through continuous-time dynamics and the ordinary differential equations (ODE)-based nature of LLMs. We first learn a student-to-teacher correction flow in feature space using Rectified Flow, which provides a geometrically simple and stable transport path between intermediate representations. We then introduce a curriculum-based distillation strategy that guides the student to progressively follow this flow, targeting dynamic intermediate targets throughout the training process. This design enables the student to align not only with the teacher's representations but also with its underlying feature dynamics, while remaining orthogonal and complementary to standard output-level distillation objectives. Extensive experiments across multiple teacher-student pairs and instruction-following benchmarks demonstrate that CONTRA-KD consistently improves distillation performance and training stability over strong baselines.",
+    "similarity_score": 0.7623,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38488v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38488v1"
+  },
+  {
+    "arxiv_id": "2612.37994",
+    "title": "Zero-shot prediction of thermoacoustic instability precursors via phase-space reconstruction and CNN-based recurrence learning",
+    "summary": "Thermoacoustic instability poses a major challenge to the reliable operation of combustion systems, yet many existing prediction approaches rely on system-specific training data and therefore require retraining or calibration when applied to new configurations. Here, we present two frameworks for instability prediction, both based on phase-space reconstruction of scalar pressure measurements, and evaluate them on two distinct experimental setups: an annular combustor fueled with a hydrogen-methane blend exhibiting isolated instability episodes, and a small-scale methane-air combustor exhibiting rapidly recurring instability events. A cluster-based anomaly detection framework serves as a data-driven baseline by computing a probabilistic atlas of the system attractor directly from experimental data. A convolutional neural network trained on synthetic data consisting of 766 labeled recurrence matrices generated from a reduced-order model is evaluated zero-shot on both configurations. On the annular combustor, the deep learning approach achieves a mean warning time of 11.1 seconds, compared to 7.8 seconds for the cluster-based baseline on the same holdout set. On the small-scale combustor, the deep learning approach yields a mean warning time of 1.692 seconds, compared to 0.119 seconds for the baseline. The results indicate that recurrence structure encodes precursor patterns that remain informative across synthetic and experimental combustor dynamics, supporting zero-shot instability prediction without combustor-specific retraining.",
+    "similarity_score": 0.7616,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.CE",
+    "categories": [
+      "cs.CE",
+      "cs.LG",
+      "physics.flu-dyn"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.37994v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37994v1"
+  },
+  {
+    "arxiv_id": "2612.38049",
+    "title": "AveViM: Multi-View Virtual Logit Matching for Out-of-Distribution Detection in Uranium Ore Concentrate Analysis",
+    "summary": "Deep learning classifiers can identify the processing history of uranium ore concentrates from scanning electron microscopy (SEM) images with high accuracy, but in nuclear forensics a confident prediction is only useful if the model can recognize when a sample falls outside its experience, and morphological shifts typical of nuclear materials make this detection especially difficult. We apply Virtual-logit Matching (ViM), which combines class-specific logit information with feature-space deviations from the principal subspace of in-distribution data, to models trained to identify five $\\mathrm{U}_{3}\\mathrm{O}_{8}$ precipitation routes. Evaluated on nuclear materials specific benchmarks spanning near-, moderate, and far-OOD shifts, ViM outperforms the prior k-NN density estimation approach across all dataset groups. We also introduce AveViM, a multi-view extension that aggregates virtual logits across multiple SEM magnifications of the same sample. On the hardest near-OOD shifts, AveViM raises AUROC to 95.0, compared with 91.6 for single-view ViM and 84.9 for k-NN. These results show that pairing class-boundary awareness with subspace-based feature analysis yields more reliable OOD detection, a key step toward trustworthy machine learning in nuclear forensics.",
+    "similarity_score": 0.7616,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38049v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38049v1"
+  },
+  {
+    "arxiv_id": "2612.41079",
+    "title": "Cross-conformal Gaussian process regression with locally adaptive prediction intervals for reliable data-driven electric motor design",
+    "summary": "Surrogate models replace expensive simulations in electric motor design, making their predictive uncertainty a reliability concern. This work combines Gaussian process (GP) regression with cross-conformal prediction based on the CV+ method, including its jackknife+ specialization, which guarantees distribution-free, finite-sample coverage while using all data for training and calibration. For locally adaptive intervals, nonconformity scores are normalized by either the GP predictive standard deviation or a learned scale function trained on nested cross-validation residuals. The coverage guarantee holds for hyperparameters estimated either independently of the training data, which enables closed-form fold-out expressions but reserves part of the data for tuning, or per fold, which is tractable only for CV+ with few folds. We prove that, for independently estimated hyperparameters and studentized residuals, jackknife+ coincides with full conformal prediction, improving its coverage guarantee. Applied to data-driven modeling and design screening of traction motors, cross-conformal intervals empirically attain the target coverage in both guarantee-preserving settings, whereas GP credible intervals undercover. Given a few hundred training designs and refitted hyperparameters, the learned scale function yields substantially more efficient intervals and improved local coverage. In design screening, it typically reduces either wrong admissions or undecided designs, compared with GP credible intervals and standard-deviation scaling.",
+    "similarity_score": 0.7598,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "stat.ML",
+    "categories": [
+      "stat.ML",
+      "cs.CE",
+      "cs.LG",
+      "stat.AP",
+      "stat.CO"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.41079v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.41079v1"
+  },
+  {
+    "arxiv_id": "2612.38070",
+    "title": "Understanding Transformer Training Dynamics via Decompilation",
+    "summary": "Training data interventions, such as adding new datasets or changing data mixtures, are typically judged by loss curves, which show how quickly a model improves but not what changes inside the model. Comparing circuits across training runs, architectures, and model sizes is difficult because different parts of the models can perform the same computation. In this work, we decompile transformers into executable programs to track and compare learned mechanisms across training. We prune models into sparse RASP-like circuits and match their attention heads to a library of simple Python functions that specify the positions where each head attends. Across formal-language pre-pretraining, synthetic and natural-language data mixing, and five model sizes (70M-1.4B parameters), we find that the circuits we study are conserved up to attention head permutations and small program rewrites. Data interventions primarily change when and how strongly these circuits form, with earlier formation tracking the points where loss and accuracy diverge between runs. Decompiling weights into programs lets us compare training recipes by specific mechanisms arising in language models, not just the losses they reach.",
+    "similarity_score": 0.7589,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38070v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38070v1"
+  },
+  {
+    "arxiv_id": "2612.37564",
+    "title": "Toward Disturbance Intelligence: Understanding, Reconstruction, and Utilization of Disturbances in Fixed-Wing Aircraft",
+    "summary": "A central question in control theory is how to reject disturbances. Because the same disturbance can hinder one task and help another, a broader question is which effects a controller should suppress and which it should exploit. This paper develops a framework for disturbance intelligence that integrates disturbance understanding, reconstruction and utilization for a class of discrete-time nonlinear multivariable systems. The observer estimates the difference between the equivalent disturbance acting on the system and the input that would produce the desired motion without control. The controller compensates only for this difference, allowing beneficial disturbance effects to contribute to reference tracking. The framework shows how to select sensors and represent disturbances so that this difference can be reconstructed even when disturbances and control inputs act through different channels. In fixed-wing aircraft simulations, the controller took advantage of favorable winds to reduce actuator demand while maintaining tracking accuracy.",
+    "similarity_score": 0.7852,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.37564v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37564v1"
+  },
+  {
+    "arxiv_id": "2612.39707",
+    "title": "Deriving communication, navigation, and surveillance requirements from a loss-of-separation target: mixed-variable level-set estimation for decentralised UAV separation assurance",
+    "summary": "Decentralised separation assurance for uncrewed aerial vehicles (UAVs) relies on communication, navigation, and surveillance (CNS) systems to provide the state information used by conflict detection and resolution (CDR). Deriving CNS requirements therefore requires identifying combinations of performance that allow a given CDR system to meet a safety target. This paper formulates the requirement as the set of CNS configurations for which the loss-of-separation (LoS) probability does not exceed $10^{-3}$ across a specified encounter domain. Its boundary is estimated using level-set estimation with a mixed-variable Gaussian process. Analytical benchmarks demonstrate the benefit of correlating discrete categories and support the selection of dimension-wise hypersphere correlations. A campaign of 500 simulated configurations over six variables then evaluates a CDR system using Modified Voltage Potential resolution and probabilistic recovery. Velocity accuracy is the principal constraint, while shallow encounters constrain reception probability and fast head-on encounters constrain surveillance range. A practical specification is selected with a reception probability of at least 0.8, a surveillance range of at least 1.25 km, and position and velocity accuracy bounds of 30 m and 3 m/s or better. Independent simulations support this specification at the tested configurations, although uncertainty remains elsewhere in the estimated set. The framework provides a system-design tool for deriving joint CNS requirements conditional on the CDR system, uncertainty models, and encounter domain.",
+    "similarity_score": 0.7842,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "cs.LG",
+      "cs.RO"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.39707v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39707v1"
+  },
+  {
+    "arxiv_id": "2612.35732",
+    "title": "Physics-Aware Action Shaping for Safe Reinforcement Learning of Tilt-Rotor VTOL Velocity Control",
+    "summary": "A reinforcement learning (RL) outer loop in cascade autonomous aerial vehicle (AAV) control issues velocity commands that, unchecked, can exceed what the vehicle can realise. On a quad tilt-rotor vertical take-off and landing (VTOL) aircraft, whose actuator authority depends on rotor tilt and roll, feasibility is per-axis and state-dependent, which safe-RL methods commonly address by projection hidden from the agent or unenforced penalties. The proposed Physics-Aware Action Shaper is a dual-role module at that interface. Each step it derives per axis, from current tilt and roll authority, the largest speed from which the vehicle can stop, clips the agent's command to it, and returns the plan velocity with command quality and smoothness scores as observations and reward terms. Twin Delayed Deep Deterministic Policy Gradient (TD3) is used unmodified. Over a simulated five-stage curriculum (1 m at 10 degrees tilt to 5 m at 30 degrees; five seeds per condition, survival-gated), four of five seeds passed the first gate with 99.5 to 100% random-target success and no safety termination. One chain reached the full envelope and, as a single-chain case study, matched a classical Finite Time Lyapunov Control cascade on identical episodes (100% against 98.5% success). In first-stage ablations no seed learned without the shaper, none passed the gate without enforcement, and without signals every policy relied on enforcement (at most 0.5% success without it). A run-time physics ceiling enforcing kinematic stop-feasibility is a viable safety mechanism for cascade RL under state-dependent actuator authority; closed-loop safety was measured in nominal simulation.",
+    "similarity_score": 0.7754,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "cs.RO"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.35732v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35732v1"
+  },
+  {
+    "arxiv_id": "2612.32671",
+    "title": "TI-MPC: Tension-Implicit Model Predictive Control for Agile Aerial Transportation Across Slack-Taut Transitions",
+    "summary": "Quadrotors with cable-suspended payloads are a mechanically simple platform for aerial transportation, and time-critical delivery requires them to carry payloads at high speed. Because a cable can only pull, agile maneuvers can drive its tension to zero, and the payload then moves ballistically on a slack cable. When the cable becomes taut again, a tension impulse abruptly changes the quadrotor and payload velocities, and its magnitude can grow with payload mass. Feedback cannot reduce this impulse once it occurs, so a controller must predict slack-taut transitions within its horizon and plan control inputs that account for them. Several existing hybrid MPC formulations either retain the detected cable mode throughout the prediction horizon or forecast a cable-mode sequence using nominal control inputs. The former cannot anticipate future transitions, whereas the latter may prescribe a mode sequence that becomes inconsistent with the optimized state and control trajectories. We introduce Tension-Implicit Model Predictive Control (TI-MPC), which relaxes cable complementarity constraints to obtain closed-form, differentiable dynamics and cable impulses evaluated from candidate states and control inputs during optimization. We solve the resulting problem using control-limited feasibility-driven differential dynamic programming. In the real-world experiments, TI-MPC reduces mean payload settling time by 27.1% relative to HPA-MPC. For a reference trajectory with a maximum desired payload speed of 4.41 m/s, TI-MPC reduces mean payload position RMSE by 39.1% relative to HPA-MPC. TI-MPC also completes all five hardware trials of the 5.74 m/s reference, whereas HPA-MPC completes none. Our hardware experiments also demonstrate agile transportation through slack-taut transitions with payload masses up to 0.415 kg, maximum payload speeds of 5.5 m/s, and estimated peak cable tensions near 80 N.",
+    "similarity_score": 0.7692,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-19",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.32671v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.32671v1"
+  },
+  {
+    "arxiv_id": "2612.33938",
+    "title": "Resilience Beyond Heterogeneous Composition: Swarm-of-Swarms as a Design Pattern for Multi-Domain UAV Operations",
+    "summary": "Uncrewed aerial vehicle (UAV) swarm resilience requires sustaining mission coverage despite platform losses and command-and-control (C2) disruptions. Using an agent-based simulator with paired Common Random Numbers trials, we compare centralized Single Swarm control without failover (SS), with destruction-only or heartbeat-timeout failover (SS + FO, SS + HB-FO), and a federated Swarm-of-Swarms ($K$ sub-swarms) under static index assignment (SoS), spatial launch assignment (SoS-Loc), or dynamic re-clustering (SoS-Dyn). Baseline runs assume external target tracks and waypoint-only airframes; a factorial experiment relaxes both. Under fast, reliable supervisory polling, centralized failover matches SoS after an isolated leader strike. Spatial partitioning ($K > 1$) yields containment gains when repair lags behind target escape from sensor disks ($+11.2$ percentage points (pp) mean, $+40.9$~pp minimum coverage) or supervisory links degrade ($+24.1$~pp when severed). During electronic warfare jamming, static SoS beats SS + FO for southern-ingress waypoint-only fleets ($+4.7$ to $+6.1$~pp at $25\\text{--}40$~km), whereas local-disk tracking, SS + HB-FO at $\\le 30$~km, or dispersed deployment remove that in-jam margin (no Holm-significant static in-jam difference across $N = 20\\text{--}240$, and a $-3.3$~pp post-attack deficit at $N = 240$, $74\\%$ removed by SoS-Loc). SoS-Dyn beats SS + FO across scales and beats SS + HB-FO under $30\\text{--}40$~km southern-ingress jamming, smaller dispersed scales ($N \\le 60$), last-sensed tracks, and contested links, matching SS + HB-FO at $N = 240$ under ideal links. Relay and contention costs penalize $K = 30$ ($K^* \\in [3, 15]$ under contested links), and intra-swarm vulnerability mixing mitigates multi-class failures.",
+    "similarity_score": 0.7644,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.33938v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.33938v1"
+  },
+  {
+    "arxiv_id": "2612.32090",
+    "title": "DANCER: Learning Agile Visual Flight through Clutter",
+    "summary": "Maintaining dynamically feasible high-speed flight with reliable obstacle avoidance remains challenging for vision-based quadrotor navigation under limited onboard sensing. We present DANCER, a single-stage differentiable reinforcement learning framework for agile flight in clutter. A multimodal context estimator jointly estimates velocity and infers latent context from state and depth-image histories, helping the actor mitigate local trapping under partial observability. To improve dynamic feasibility, a flatness-based regularizer incorporates thrust and body rate limits into point-mass policy training and applies adaptive soft penalties to their violations. A field-of-view-inspired look-ahead loss encourages earlier lateral maneuvers, enabling more efficient high-speed avoidance. Ablation studies demonstrate the contributions of temporal context, feasibility regularization, and the avoidance loss. In simulation, DANCER achieves competitive success rates and flight speeds compared with four state-of-the-art methods in challenging, unseen cluttered environments. Real-world experiments demonstrate zero-shot sim-to-real transfer and agile navigation through clutter, with recovery from local trapping and peak speeds up to 9.4 m/s. A video of the experiments is available at https://youtu.be/JRxS7zc3HPY.",
+    "similarity_score": 0.7542,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-19",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.32090v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.32090v1"
+  },
+  {
+    "arxiv_id": "2612.38678",
+    "title": "Intent-Aware UAV Communications for Embodied Agents via LLM-Enabled Temporal Service Specifications",
+    "summary": "Embodied agents impose communication requirements whose mission dependence and temporal structure cannot be captured by static quality of service (QoS) profiles. We develop an intent-aware unmanned aerial vehicle (UAV) communication framework that uses signal temporal logic (STL) to formalize these requirements and quantify their satisfaction. An interface for natural language to STL (NL-to-STL) translation combines a large language model (LLM) with an STL task library for communication services to generate specifications that machines can interpret and the UAV can execute. We jointly optimize the UAV trajectory, bandwidth allocation, and transmit power by maximizing smooth STL robustness over the resulting system and service signals. The nonconvex problem is solved through alternating communication resource and UAV control updates. Numerical results for three representative specifications demonstrate effective coordination of UAV motion and communication resources under heterogeneous temporal service requirements, and all solutions achieve positive exact STL robustness, certifying satisfaction of the specified requirements.",
+    "similarity_score": 0.7509,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38678v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38678v1"
+  },
+  {
+    "arxiv_id": "2612.40033",
+    "title": "Adaptive Interconnection and Damping Assignment for a Class of UAVs",
+    "summary": "An explicit interconnection and damping assignment passivity-based control (IDA-PBC) design is developed for six-degree-of-freedom, four-input unmanned aerial vehicles. A potential-shaping obstruction is first established: retaining the original inertia cannot yield a strict full-pose energy minimum at prescribed hover. A configuration-dependent desired inertia, a skew-symmetric interconnection, and an integrable shaped potential overcome this obstruction by solving both matching equations exactly. Nominal and adaptive regulation are then investigated for unknown mass and diagonal rotational inertia, with and without translational viscous drag. For positive, bounded but uncertain drag, an explicit damping-gain condition and a fully nonlinear strict Lyapunov estimate support direct mass-and-inertia adaptation. More significantly, in the drag-free case a composite passivity/prediction-error adaptive law recovers the nominal IDA-PBC accelerations on the zero-dissipation invariant set, establishing local asymptotic regulation with all these dynamic parameters unknown. The latter proof uses the original shaped Hamiltonian, exact filtered regressions, and nonlinear LaSalle invariance; it requires neither acceleration sensing, linearization, nor an externally imposed persistent-excitation condition. Numerical simulations using measured mass and inertia data from a laboratory quadrotor illustrate known-parameter and direct-adaptive stabilization under representative translational viscous drag; the drag-free composite extension is established analytically but is not simulated in this study.",
+    "similarity_score": 0.7504,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.40033v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40033v1"
+  },
+  {
+    "arxiv_id": "2612.36877",
+    "title": "EARMS: Exploring Unknown Radio Fields via 3DGS-Guided Active Data Acquisition",
+    "summary": "Radio maps support reliable robot communication, but collecting measurements is costly. Active radio mapping improves map accuracy by selecting informative locations under a travel budget. Existing methods often separate data collection from model learning or rely on offline-trained priors. We propose EARMS, a framework that couples online Gaussian radio-field learning with active data acquisition. Using a 3D Gaussian Splatting-based representation, EARMS incrementally fits the current scene from mission-acquired received radio signal strength (RSS) measurements. An approximate expected information gain criterion guides measurement selection, and local TSP planning orders the selected locations to reduce travel distance. To accommodate the different time scales of planning and learning, EARMS maintains planning uncertainty asynchronously by accounting for measurements awaiting assimilation and recalibrating uncertainty when an updated model is published. Simulation and real-world UAV experiments demonstrate the feasibility of EARMS. In simulation, EARMS reduces RSS prediction MAE by an average of 23.5% across four simulated scenes relative to the best-performing planning baseline in each scene.",
+    "similarity_score": 0.7445,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.36877v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36877v1"
+  },
+  {
+    "arxiv_id": "2612.32302",
+    "title": "Concurrent Learning for Allocation Map Identification in Geometric Adaptive Control of Multirotors",
+    "summary": "We propose an integral concurrent-learning geometric adaptive law that identifies the unknown allocation map of a fully-actuated multirotor on its natural manifold while the robot tracks a desired SE(3) pose. The law combines tracking and momentum errors with a damped Riemannian Gauss-Newton step computed from records of angular velocity, linear acceleration, and measured rotor speeds. The adaptive law estimates each rotor's thrust direction, effective moment arm, thrust coefficient, and reaction-drag coefficient while respecting their underlying manifolds and the map surjectivity. For constant rotor parameters, we prove local uniform exponential stability of a tube for the tracking and the reference-wrench residual errors during data acquisition. Once this acquired data becomes informative, local uniform exponential convergence of the tracking and allocation map errors to zero, without persistent excitation, results. We evaluate the law in closed-loop simulations with sensor noise and large initial parameter errors ranging from 53% to 95%. After only 5 s of adaptation, the maximum relative error across all rotor parameters has decreased by 93.5% for the omnidirectional Octarotor and by 99.0% for the fully actuated Hexarotor while the tracking errors fall below 1 cm and 1 degree within 0.851 s for the Octarotor and 1.016 s for the Hexarotor from the adaptation start.",
+    "similarity_score": 0.7419,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "eess.SY"
+    ],
+    "published": "2026-12-19",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.32302v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.32302v1"
+  },
+  {
+    "arxiv_id": "2612.38079",
+    "title": "Terrain-Aware Whole-Body MPC for Agile Quadrupedal Locomotion",
+    "summary": "We present a terrain-aware whole-body model predictive controller (MPC) for agile quadrupedal locomotion that jointly optimizes whole-body motion, contact forces, and continuous foothold placement under explicit physical bounds. To run full rigid-body dynamics in real time, we introduce a reduced inverse-dynamics formulation that eliminates unactuated base accelerations while preserving exact base-joint inertial coupling and imposing explicit nonlinear bounds on recovered actuator torques. From an online local elevation map, we extract soft foothold references, fitted contact planes, oriented friction cones, and edge-aware touchdown regions, coupling the optimizer to hardware via contact-aided estimation, delay prediction, measured contact feedback, and asynchronous inverse-dynamics tracking. On 448 frozen test problems under a 12 ms solve budget, our sequential quadratic programming (SQP) solver reaches deployment-grade physical tolerances on 100% of stance, trot, and takeoff problems and 81-89% of flight and landing problems, matching acados in acceptance while reaching acceptable iterates 1.4-2.2x faster and outperforming ProxDDP. In simulation, we show that our sensed-map controller matches an exact map across stairs, rough ground, and ramps where blind planning fails as difficulty increases, completing 108/120 obstacle-course runs, 30/30 in-place jumps, 27/30 flat forward jumps, and 63/90 platform jumps up to 20 cm. On a physical Unitree Go2, we achieve 100/100 successive in-place jumps across ten runs with every solve under 12 ms, and 22/30 operator-driven crossings of a 15 cm pallet on the online sensed map with fewer than 1% of solves over budget. We further verify fully onboard execution at 48 Hz in a sample trotting run and demonstrate push recovery, jumping, and uneven-terrain traversal on hardware with the same unified controller. Video: https://youtu.be/U8LSuHdxcJ8",
+    "similarity_score": 0.7394,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "eess.SY"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38079v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38079v1"
+  },
+  {
+    "arxiv_id": "2612.38358",
+    "title": "TrackMotif: Compositional Generalization for Visual Navigation on Nano-Quadrotors",
+    "summary": "Quadrotor policies today fly gate tracks at the level of human champions. Flying a new track, however, still requires either retraining or access to the drone's actual velocity and attitude, which in real flights usually come from motion capture. We address the problem of flying unseen gate tracks without any estimate of the drone's state. Our policy makes observations only via an onboard monocular camera and a gyroscope, and runs within the compute budget of a nano-quadrotor. Our key hypothesis is that training on a fixed family of primitives, short sequences of two or three gates, may be enough to fly any track composed of primitives from the same family. This is possible because a policy that sees only the next few gates receives roughly the same input on a primitive as on the matching segment of the full track, modulo changes in the environment. Building on this idea, we present TrackMotif, a framework for generalizable visual navigation in which a vision-based policy learns maneuvers on primitives. During flight, the policy composes these maneuvers to fly full tracks, guided by the given track layout and a learned switch that advances to the next gate once the current one is passed. TrackMotif achieves a 100% success rate (190/190 gates) over 40 trials on all unseen tracks at speeds of up to 2.8 m/s in real flights on a nano-quadrotor, while running entirely onboard. We also probe the limits of this generalization in simulation, tracing failures to out-of-distribution segments and indistinguishable states.",
+    "similarity_score": 0.7388,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.38358v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38358v1"
+  },
+  {
+    "arxiv_id": "2612.36544",
+    "title": "Multi-Domain Scenario Specification and Simulation",
+    "summary": "Multi-domain autonomous systems, in which heterogeneous agents, such as unmanned aerial vehicles, ground vehicles, and ships operate together, are becoming central in many critical domains, including disaster response, environmental monitoring, and logistics. Scenario-based testing in simulation environments provides a safe and efficient means of validating these systems across diverse operational situations. However, existing scenario-based testing frameworks predominantly target individual domains and lack support for specifying and executing multi-domain scenarios involving heterogeneous autonomous systems. We bridge this gap by introducing CommanDSL, a declarative multi-domain scenario specification language and Command, a framework for automatically translating CommanDSL scenario descriptions into high-fidelity simulations. CommanDSL enables the specification of cooperative scenarios in three-dimensional environments by providing typed agents, domain-specific actions, and heading-relative spatial relations to express mission objectives and constraints. Command concretizes CommanDSL scenarios by generating motion plans, executing them through trajectory tracking in physically accurate simulations, and validating the resulting executions using runtime monitoring. We illustrate CommanDSL and Command by generating seven multi-domain scenarios across five environments. Our experiments demonstrate Command's ability to efficiently instantiate and execute valid multi-domain scenarios across different environments and planner configurations, enabling systematic evaluation of heterogeneous multi-agent autonomous systems without modifying the underlying scenario specifications.",
+    "similarity_score": 0.7386,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "cs.MA"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.36544v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36544v1"
+  },
+  {
+    "arxiv_id": "2612.40285",
+    "title": "Physics-informed Anomaly Detection for Unmanned Aerial Vehicles",
+    "summary": "The secure operation of Unmanned Aerial Vehicle (UAV) systems requires assurance of safety and reliability. However, their security aspect can be challenged by various unexpected anomalies, which can significantly compromise a UAV's performance or lead to catastrophic failures. The UAV's runtime safety assurance in dynamic environments remains an open problem. To address this challenge, we propose a novel physics-informed anomaly detection framework called Physics-informed Prediction for Detection (PIPD) and instantiate the framework into two specific models, PIPD$_{\\text{all}}$ and PIPD$_{\\text{res}}$. The proposed framework efficiently integrates the knowledge of physical dynamics into a deep anomaly detection model, exhibiting significantly better detection accuracies and a superior generalization ability to unseen anomalies. Unlike typical physics-informed frameworks, which often sharpen the loss landscape, our framework further smoothens it, thereby facilitating an efficient training process. We validate our framework using emulated Global Navigation Satellite System (GNSS) spoofing attacks with linear and sinusoidal profiles, which are covered under different noise levels. The simulation results present a performance improvement of up to 17.77% in the ROC-AUC score of our models compared to the baselines. Through real-world experiments, we confirm the effectiveness of our framework against multi-noise GNSS spoofing attacks and extend our validation to other complex scenarios, including aperiodic GNSS attacks and wind disturbance.",
+    "similarity_score": 0.7383,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.40285v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40285v1"
+  },
+  {
+    "arxiv_id": "2612.40344",
+    "title": "Mission-Time-Constrained SC3 Co-Design for the Internet of Embodied AI Agents",
+    "summary": "In future emergency-response scenarios, embodied artificial intelligence (AI) agents are envisioned to perform rescue tasks. Given their limited individual capabilities, these agents need to form an Internet of Embodied AI Agents (IoA) to exchange information and cooperate. To establish such an IoA, an edge information hub (EIH) integrating communication and computing modules can connect the agents and perform mission-oriented inference, with an autonomous aerial vehicle (AAV) serving as a viable deployment platform in disaster areas. The agents and the EIH work synergistically to accomplish complex tasks, which can typically be modeled as the orchestration of multiple coupled sensing-communication-computing-control (SC3) closed loops. In practice, the limited time available for rescue imposes a finite control horizon, while the loops must share limited communication and computing resources. We therefore propose a mission-time-constrained SC3 co-design framework for the IoA. Specifically, we jointly optimize the cycle-time allocation, bandwidth allocation, EIH transmit power, computing frequency, and control estimation error covariances to minimize the mean finite-horizon linear quadratic regulator (LQR) cost. For fixed resource allocations, we derive a closed-form expression for the optimal cycle-time allocation and adopt a deterministic approximation of the ergodic rate. The resulting problem admits an equivalent inequality-based reformulation, which we solve using successive convex approximation (SCA). Simulation results under resource constraints demonstrate that the proposed co-design reduces the mean LQR cost by 24% on average compared with four benchmarks.",
+    "similarity_score": 0.7359,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.IT",
+    "categories": [
+      "cs.IT",
+      "eess.SY"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.40344v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40344v1"
+  },
+  {
+    "arxiv_id": "2612.40599",
+    "title": "Distributed Guidance for the Coordination of Fixed-Wing Drones on Elliptic Paths",
+    "summary": "This paper addresses the distributed coordination of fixed-wing drones flying at constant, and possibly heterogeneous, speeds along elliptic paths. Because such platforms cruise at a speed fixed by their aerodynamics in order to be energy efficient, the parametric velocity along the path---the quantity all agents must share for a formation to be invariant---cannot be regulated by acting on the speed itself. We regulate it instead by deforming the tracked path: an agent running ahead of its neighbors is commanded to a larger radius, or to a larger semi-axis, and therefore flies a longer lap, so that coordination is achieved through heading control alone. This is realized within the Inverse-Kinematics Guiding Vector Field framework, injecting the consensus law as a behavior that reshapes the reference. We propose three actuation mechanisms---direct regulation of the parametric velocity, radius modulation, and scaling of one or both semi-axes of an ellipse---together with two saturated consensus laws on the circle, formulated respectively on the Lie group and on its algebra, which trade computational cost against the size of the region of attraction on circular references and against freedom from undesired equilibria on elliptic ones. For heterogeneous speeds, the resulting steady-state formation error is characterized in closed form and shown to be either compensable by feedforward or exploitable, so that the vector of cruise speeds parametrizes a family of attainable formations. Outdoor flight experiments with a team of fixed-wing drones validate the approach.",
+    "similarity_score": 0.7336,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "eess.SY"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.40599v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40599v1"
+  },
+  {
+    "arxiv_id": "2612.36200",
+    "title": "SkyWard: Learning Visual Lookahead Risk When Local Geometry Fails in UAV-VLN",
+    "summary": "Explicit local 3D geometry helps aerial vision-language models judge nearby obstacle clearance, yet training with reliable local cues can reduce the risk predictor's sensitivity to RGB when anticipating hazards farther ahead. We study this multimodal shortcut through controlled interventions on geometric and visual inputs and introduce SkyWard, a single-pass, multi-head policy for outdoor UAV Vision-Language Navigation (UAV-VLN). SkyWard predicts 20 m lookahead risk along future paths, uses visual risk to gate rerouting, and pairs cruise control with a separate landing procedure for verified physical touchdown. Across StartLux-4B and Qwen2.5-VL-3B, corridor dropout improves high-risk recall when clearances are masked and increases RGB sensitivity under clean geometry, while cross-trajectory conflict-aware training (+CAT) further improves recall under false-safe conflicts. Across 300 AirSim episodes, SkyWard Full achieves 73.3% verified touchdown success at 89.1 ms median decision latency. In comparison, StartLux +CAT trades clean-depth success (67.3%) for conflict robustness, Qwen2.5-VL-3B reaches 67.3% after single-scalar stop-logit calibration, and a zero-retraining median filter recovers touchdown success under severe depth noise.",
+    "similarity_score": 0.7329,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.CV",
+    "categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.36200v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36200v1"
+  },
+  {
+    "arxiv_id": "2612.36621",
+    "title": "Learning Symbolic Control Barrier Functions for Efficient and Safe Navigation in Geometrically Irregular Environments",
+    "summary": "Constructing compact control barrier functions (CBFs) that accurately capture irregular safe regions remains an important yet challenging problem in safe robot navigation. Although learning CBFs from demonstrations can preserve more navigable space than simple geometric approximations, dense datasets can increase training costs and complex learned models can complicate interpretation and implementation in robots with limited computational resources. To address these challenges, this paper proposes a novel learning methodology that synthesizes explicit and compact CBF expressions by integrating a neighborhood inflation-based data reduction strategy with a Transformer-guided radial basis function (RBF) architecture. The framework consists of four stages. First, empirical safety data are collected, and conditions for safety certification over continuous regions are derived using Lipschitz bounds. Second, the data reduction strategy employs neighborhood inflation to select critical safe states whose adaptive neighborhoods collectively preserve the empirical safe region. This reduces the dataset size without sacrificing safety guarantees. Third, the reinforcement learning method guides a Transformer to select critical RBF centers from a data dictionary, while coefficient optimization completes the symbolic CBF expressions. Finally, the computational efficiency, safety compliance, and reduced geometric conservatism of the synthesized CBFs are validated through high-fidelity simulations and lab-scale experiments with unmanned surface vessels (USVs).",
+    "similarity_score": 0.7327,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.36621v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36621v1"
+  },
+  {
+    "arxiv_id": "2612.39384",
+    "title": "SAIL-JEPA: Bounded Latent Cost Augmentation for Nonlinear Predictive Control of Autonomous Sailboats under Plant Mismatch",
+    "summary": "When can a learned forecast change a sailing decision, and does that change improve navigation? SAIL-JEPA uses a joint-embedding predictive architecture to forecast vessel motion over 20\\,s for candidate rudder and wingsail flap commands. A physical model screens the commands. A convex quadratic fitted to their forecast scores augments the nonlinear predictive control objective. Bounding its coefficients limits which physical preferences can be reversed before flap trim. In six-degree-of-freedom simulations across 17 routes and ten operating conditions, the complete system completed 168 of 170 missions, compared with 166 for calibrated control. Solver policy and trim also differed. A factorial experiment attributed one coastal recovery to the learned correction. In a separate comparison on 16 routes with a shared solver policy, the physical objective achieved the highest completion rate (86.11\\%), followed by joint-embedding (84.72\\%) and supervised models (83.80\\%). Across 117 jointly completed cases, joint-embedding models reduced pooled passage time by 0.43\\% relative to physics. Omitting the offshore training route reversed this difference. The bounded interface makes individual interventions auditable, while the evidence for a navigation benefit remains route dependent.",
+    "similarity_score": 0.7325,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "cs.CV"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-25",
+    "entry_id": "http://arxiv.org/abs/2612.39384v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39384v1"
+  }
+]
