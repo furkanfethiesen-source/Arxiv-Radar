@@ -617,5 +617,638 @@
     "notified_date": "2026-12-25",
     "entry_id": "http://arxiv.org/abs/2612.39384v1",
     "pdf_url": "https://arxiv.org/pdf/2612.39384v1"
+  },
+  {
+    "arxiv_id": "2612.38786",
+    "title": "Structure-Preserving Graph Neural Operators for Dynamic State Estimation and Rare-Event Stability Assessment Under Heavy-Tailed Disturbances",
+    "summary": "Heavy-tailed disturbances and sparse synchrophasor measurements complicate dynamic state estimation and short-horizon stability assessment. This paper proposes a structure-preserving probabilistic graph neural operator that reconstructs unmetered generator trajectories and quantifies stability-boundary crossing risk without hidden-state training labels. Parameterizing trajectories in reduced center-of-inertia coordinates enforces discrete kinematic consistency and yields a tractable trajectory density. A two-scale characteristic cross-ratio regularizes jump-index inference under Gaussian noise, while algebraic recalibration accommodates dispatch mismatch. Directional energy probes guide a bounded-weight importance sampler with a cross-fitted control variate whose nominal expectation admits exact evaluation in linear time. Cross-grid experiments show transferable reconstruction, although predictive coverage remains sensitive to network mismatch and finite-window jump-index recovery remains limited. Directional sampling improves crossing-probability estimation under matched computational budgets and improves first-passage-time estimation at matched rollout counts. Propagating posterior uncertainty substantially alters crossing estimates even when reconstructed and oracle states yield similar conditional risks, and state-space coverage calibration does not establish downstream risk calibration. Independent dynamic simulations reveal that the discrimination and operational lead time of contingency screening depend on the operating regime.",
+    "similarity_score": 0.758,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "eess.SY"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38786v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38786v1"
+  },
+  {
+    "arxiv_id": "2612.38482",
+    "title": "ENIGMA: Equivalent but Non-Isomorphic Computational Graphs for Model Training Acceleration -- LLM-Guided Optimization of Step Time, Peak Memory, and Numerical Error",
+    "summary": "The growing hardware demands of large models have made training increasingly inaccessible to universities and small research institutions. How much of this computational cost is intrinsic to the model, and how much depends on how we compute it? We formulate the entire training process, including forward computation, loss evaluation, backpropagation, and optimization, as a unified state transition. The same mathematical state transition can be realized through numerous equivalent but non-isomorphic computation graphs. We propose ten claims to guide large language models in discovering such graphs for faster computation, lower memory consumption, and higher numerical accuracy. Across six model families on one RTX A6000, the rewritten updates achieved a median $1.408\\times$ speedup over compiled baselines in 83 timed comparisons. Two further workloads fit only after rewriting. We plan to release the implementations at https://huggingface.co/UniversalAlgorithmic/ENIGMA",
+    "similarity_score": 0.7577,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38482v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38482v1"
+  },
+  {
+    "arxiv_id": "2612.38241",
+    "title": "Out-of-Distribution Generalization of Neural Operators via Active Geometry Synthesis",
+    "summary": "Training neural operators for PDEs over complex geometries requires high-quality simulation datasets that are often designed by careful parameterization of a few specific shapes, yielding geometries that cover a range of physical dynamics close to those of the base shapes. Still, as seemingly small changes in the geometry can induce widely different physical dynamics, neural operators trained with such data generalize poorly to unseen geometric features that may arise in engineering and design optimization. In this work, we propose Active Geometry Synthesis (AGS), a novel geometric active learning method that improves the out-of-distribution (OOD) generalization of neural operators by synthesizing the geometries the operator is most uncertain about. Specifically, AGS equips a few base geometries with low-dimensional free-form deformations, and maximizes the predictive variance of the solution field, obtained by the Laplace approximation, with respect to the deformation control points using gradient ascent. As we demonstrate empirically, the Laplace predictive variance provides a surrogate for the operator errors over unseen shapes. As such, AGS samples diverse new geometries in regions of the geometry manifold where the physical dynamics are most challenging for the operator, expanding the coverage of the training dataset over the geometry manifold, and significantly improving the OOD generalization compared to i.i.d. uniform sampling. Meanwhile, by avoiding the manual collection and augmentation of geometries, AGS does not restrict the neural operator to a predetermined set of shapes.",
+    "similarity_score": 0.7575,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38241v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38241v1"
+  },
+  {
+    "arxiv_id": "2612.39443",
+    "title": "Learning Theory of Mini-Batch SGD for Two-Layer Kolmogorov-Arnold Networks",
+    "summary": "In this paper, we develop a unified learning theory for mini-batch stochastic gradient descent with two-layer Kolmogorov-Arnold Networks, covering the entire range of batch sizes, including standard stochastic gradient descent and full-batch gradient descent as special cases. We establish general reference-point bounds for both optimization and population risk. The analysis combines refined control of stochastic gradient fluctuations, which ensures trajectory localization, with localized on-average argument stability for the population risk. Under neural tangent kernel separability with margin $γ$, we obtain a high-probability optimization bound of order $\\widetilde{\\mathcal O}(1/(γ^2ηT))$, where $η$ is the step size and $T$ is the number of iterations, and a population risk bound of order $\\widetilde{\\mathcal O}(1/(γ^2n))$ when $ηT\\gtrsim n$, where $n$ is the sample size. Both guarantees hold for every batch size with a network width that is polylogarithmic in $n$. We further investigate how the batch size affects the admissible step size, the iteration complexity, and the sample-gradient complexity, identifying a critical batch-size scale $B^*$ that grows logarithmically with $T$. Below this scale, increasing the batch size reduces the iteration complexity bound without changing the order of the sample-gradient complexity bound. Beyond this scale, the iteration complexity bound saturates, while the sample-gradient complexity bound increases with the batch size. Experiments on synthetic data and MNIST show trends consistent with our theoretical findings.",
+    "similarity_score": 0.7568,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "stat.ML"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.39443v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39443v1"
+  },
+  {
+    "arxiv_id": "2612.38822",
+    "title": "How Much of Nature Is Outside Our Equation? A Relative Complexity Measure and a Decision Map for Open-Equation Simulation, Neural Residual Correction, and an Explicit Error Term",
+    "summary": "Physical analysis follows two separate paths: differential equations reduced on paper to a single closed-form equation, and direct learning from data by an artificial neural network (ANN). We study their unification, analysis of nature = open equation (simulation) + ANN + delta, called RANN (Residual Artificial Neural Network): iterative simulation carries the known basic law, the ANN learns the patterned residual against observed data, and delta records what remains unexplained. Before solving a case, can we detect which strategy it needs: equation alone, ANN alone, the combined form, or an honest predictability limit? We define a relative complexity measure K_RANN = sqrt(A^2 + D^2), where A is the relative load carried by the ANN correction and D the load left as delta. On the Lorenz system (rho = 10-100, three horizons), K_RANN grows from regular to chaotic regimes and correlates in rank with the largest Lyapunov exponent (Spearman 0.85-0.98 outside a periodic window), Kolmogorov-Sinai entropy, Kaplan-Yorke dimension, and permutation entropy. A periodic window at rho = 100 (Lyapunov exponent near zero, K_RANN still high) and a sensitivity test (K_RANN moves 0 to 1.05 as model error grows 0 to 20% on the same system) show K_RANN is not intrinsic universal complexity, but complexity relative to the chosen open equation, horizon, and data protocol: how much of nature lies outside our equation. A second experiment maps falling bodies, from vacuum to drag, turbulent gusts, fluttering paper, and a tumbling bouncing die, onto a (K,D) decision map: vacuum K = 0.002 (equation alone); drag and gusts K approx 0.13-0.19, D below 0.07 (combined, beating ANN alone up to sevenfold); paper and die D = 0.71 and 0.37 (large delta, state the limit or sense hidden variables). A Lyapunov exploration gives a provisional applicability condition lambda T at most about 0.3.",
+    "similarity_score": 0.7557,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "nlin.CD",
+    "categories": [
+      "nlin.CD",
+      "physics.data-an"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38822v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38822v1"
+  },
+  {
+    "arxiv_id": "2612.37969",
+    "title": "Deep Reinforcement Learning for Planetary Exploration: Deploying IoT Networks During Descent to Titan",
+    "summary": "Titan's dense atmosphere and methane-based hydrological cycle make Saturn's largest moon a major exploration target, yet thick haze hides its surface until the final kilometers of descent, preventing prior deployment planning. Conventional missions are limited to single-site or sequential exploration, missing the simultaneous wide-area in situ coverage needed to study spatially distributed, time-varying processes. To address this, we propose dropping an IoT mesh network of small sensor nodes and gateways from a descending probe to monitor broad regions concurrently, including priority sites like shorelines. This deployment requires coupled, sequential steering and release decisions in real time. To compute them for an unpowered, gridfin-steered probe, we investigate deep reinforcement learning (DRL) policies. These policies are trained and evaluated in a procedural Titan simulator combining synthetic terrains (hydrocarbon lakes, dry basins, and importance maps), uncertain polar winds, point-mass ballistics, and multihop radio connectivity. Effective policies are learned rapidly through a model-based DRL approach, the footprint world model (FWM), which fits compact models only for probe motion and landing drift while evaluating survival, connectivity, and coverage directly from known physical rules. Measuring guaranteed importance (weighted-surface value covered at 90% confidence) across over 3,000 unseen terrains, FWM outperforms the strongest hand-designed controllers by 30% on average and 47% on the worst tenth. By contrast, DreamerV3, a state-of-the-art DRL agent that infers network formation from images and scalar rewards, slightly trails those controllers, whereas FWM surpasses it by 44% using under one-thirtieth of its 13.5-million-step training budget.",
+    "similarity_score": 0.7537,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "cs.LG",
+      "eess.SY"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.37969v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37969v1"
+  },
+  {
+    "arxiv_id": "2612.38260",
+    "title": "Threshold Kernels: How Discrete Jumps Govern Dense Low-Bit Training",
+    "summary": "A network with binary weights and activations has identical cross-entropy on two datasets at every weight setting. Yet straight-through training drives loss to zero on one, while loss on the other grows at least linearly in cumulative step size over an interval that lengthens with width. Backpropagation treats rounding as the identity, so an ignored input coordinate affects updates and gradient inner products reverse the ranking. Our threshold kernel predicts deployed loss in dense three-layer networks of width $m$ by weighting jumps by crossing frequency. Write $T$ for one plus cumulative step size. Under diagonal stability, $T$ times loss converges to an explicit constant as $m,T\\to\\infty$ with $\\log T=o(m^γ)$, $0<γ<1/18$ fixed. Bounded unbiased minibatch weights preserve the limit, and averaging over $\\log T$ extends the law to $\\log T$ of order $\\sqrt m$, up to logarithmic factors. For conflicting labels we derive equilibria and sampling costs. On handwritten digits with four-bit weights and activations at width 16,384, the kernel predicts loss within $2\\%$, while gradient inner products underestimate loss by about $55\\%$.",
+    "similarity_score": 0.7534,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "stat.ML",
+    "categories": [
+      "stat.ML",
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38260v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38260v1"
+  },
+  {
+    "arxiv_id": "2612.38090",
+    "title": "TASK: Scalable Task-Aware Training Set Selection with Kernels",
+    "summary": "Large-scale datasets often contain many redundant or noisy samples, making training data selection important. We propose Task-aware Selection with Kernels (TASK), a scalable framework that selects training cases using kernel similarities. TASK learns selection weights through a kernel-based objective that balances sample representativeness and diversity across the candidate pool. To improve scalability, TASK builds a low-rank kernel approximation from a small set of landmark cases, yielding linear time complexity under a fixed landmark budget. The learned weights guide stochastic sampling of a training subset. Experiments across diverse downstream tasks and data modalities show that TASK consistently ranks in the top two on most metrics at various budgets, improves coverage of rare and underrepresented classes, and scales to candidate pools of more than $10^{8}$ samples while reducing selection time by orders of magnitude. The TASK Python package and source code will be publicly released.",
+    "similarity_score": 0.7531,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "stat.ML"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38090v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38090v1"
+  },
+  {
+    "arxiv_id": "2612.40275",
+    "title": "The Limits of Quadratic Intuition: Hessian Rotation in Large-Step LLM Optimization",
+    "summary": "Quadratic models have explained many phenomena in deep learning optimization, motivating us to exploit quadratic theory to design better optimization algorithms. Surprisingly, several natural prescriptions derived from quadratic intuition fail to deliver their expected benefits in LLM pretraining. These failures motivate us to investigate the limits of quadratic intuition in large-step optimization. We identify four striking phenomena: (i) the learning rate multiplied by the maximal Hessian eigenvalue can remain far above the classical stability threshold of 2, while its directional counterpart continues to oscillate around 2; (ii) projecting out the leading Hessian eigenvector to suppress oscillations either triggers severe loss spikes or fails to accelerate optimization; (iii) moving along the leading Hessian eigenvector achieves surprisingly little loss reduction; and (iv) model merging fails to replace learning rate decay despite its superior asymptotic convergence rate on noisy quadratic models. To understand these phenomena, we turn to one of the simplest nonquadratic models, logistic regression with only two training examples. We prove that gradient descent can sustain arbitrarily large supercritical sharpness over any prescribed horizon while more than halving the loss. The key insight is that while sharpness remains high, the samples dominating the local curvature change at every step, inducing dramatic Hessian rotation. We further discover a strong dependence of Hessian rotation on the learning rate in LLM pretraining. Under full-batch gradient descent, the sharpest Hessian eigendirection remains nearly fixed at small learning rates but rotates by up to $79.2^\\circ$ per step at large learning rates. We conjecture that rapid Hessian rotation at large learning rates poses a fundamental challenge to developing second-order optimizers that outperform large-step first-order methods.",
+    "similarity_score": 0.7527,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.40275v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40275v1"
+  },
+  {
+    "arxiv_id": "2612.40430",
+    "title": "Densely Annealed Importance Sampling: Asymptotic Normality, Adaptive Schedules and Parallel-in-Time Implementation",
+    "summary": "The exponential efficiency gains of annealing for normalizing constant estimation depend on scaling of the number of annealing steps, T, with problem difficulty. However, practical implementations and convergence guarantees for annealed importance sampling (AIS) focus on the number of particles instead. We introduce densely annealed importance sampling (DAIS), a variant of AIS that systematically scales only T, and rigorously study its convergence. Without assuming perfect transitions, we prove that a single particle's log-normalizing constant estimator is consistent and asymptotically normal in the densely annealed limit, i.e., as T goes to infinity, and that the log-normalizing constant estimator's mean squared error decays as 1/T. We further propose a method to tune the annealing schedule using as few as one particle, while accounting for the imperfect mixing of kernels. We demonstrate that our proposed algorithm outperforms existing state-of-the-art AIS schemes by up to two orders of magnitude on several hard integration problems. To exploit parallel hardware, we also propose a parallel-in-time variant in which multiple cores simulate contiguous segments of the annealing path concurrently.",
+    "similarity_score": 0.752,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "stat.CO",
+    "categories": [
+      "stat.CO",
+      "cs.LG",
+      "stat.ML"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.40430v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40430v1"
+  },
+  {
+    "arxiv_id": "2612.40380",
+    "title": "Do Embeddings Know the Physical States? A Benchmark for Representations of Environmental Ecosystems",
+    "summary": "Deep learning-based approaches in scientific modeling, including end-to-end models, self-supervised encoders, and time-series foundation models, use embeddings as compact representations intended to capture the underlying state of a physical system. Yet, whether these embeddings actually preserve the information needed to characterize that state remains largely untested. We present a benchmark for frozen embeddings across three environmental systems, including 509 U.S. river basins from CAMELSH (daily, 1985-2024), the ocean from a 3,000-year iCESM climate-model simulation, and soil methane uptake measured at 793 chamber sites worldwide, with most variability occurring across sites. Each embedding is tested on (a) predicting the current and future target, (b) the physics of its decoded state and the predictability of its latent dynamics, (c) corruption of the embedding or the inputs, and (d) training constraints on the decoded physics or the latent dynamics. We compare 13 methods, including reconstruction, contrastive (TS2Vec, CEBRA, CoST), and joint-embedding (JEPA) models and frozen foundation models (Time-MoE, Chronos-2). Our results reveal substantial differences in how well different methods capture the physical states of environmental systems. Our findings highlight the importance of evaluating scientific embeddings not only by their predictive performance, but also by the physical information they preserve, their robustness, and the consistency of their decoded states.",
+    "similarity_score": 0.7515,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.40380v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40380v1"
+  },
+  {
+    "arxiv_id": "2612.40863",
+    "title": "CISE: Time Series Anomaly Detection as Constrained Initial State Estimation",
+    "summary": "A central problem in time series anomaly detection is how to define an anomaly. Existing methods typically define anomalies as deviations from normal behavioral patterns via trajectory distances, prediction errors, or reconstruction errors; however, normal trajectories often differ substantially across runs, whereas anomalous trajectories may still incur small reconstruction errors. We observe that trajectories of the same system under varying initial states and operating regimes differ in waveform yet obey shared dynamical laws. Based on this observation, we propose CISE (Constrained Initial State Estimation), an unsupervised anomaly detection method that tests whether a single initial state satisfying normal state constraints can simultaneously explain an entire observation window under shared dynamics. Geometrically, we orthogonally decompose the trajectory fitting residual into exterior and interior subspace components measuring departures from shared dynamics and violations of normal state constraints. Local affine approximation of the normal state manifold from finite historical observations reduces estimation to closed-form ridge regression on a CPU without model pretraining or gradient iterations. Under a unified trajectory representation, CISE supports both offline anomaly localization and online detection, achieving strong accuracy and cross-entity generalization across 350 univariate and 180 multivariate time series in TSB-AD.",
+    "similarity_score": 0.7503,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.DB"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.40863v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40863v1"
+  },
+  {
+    "arxiv_id": "2612.40160",
+    "title": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
+    "summary": "Ground radar networks supply near-real-time precipitation observations over large areas, providing essential decision support to transportation managers, aviators, hydrologists, and meteorologists across the contiguous United States (CONUS). For practical reasons, raw radar observations are processed into gridded datasets that enable additional applications to hydrologic modeling, water balance studies, and forecast validation. However, these products are known to degrade substantially in regions with coverage gaps and complex mountainous terrain, including large swaths of California and the Pacific Northwest. While machine learning methods have been proposed for deterministic bias correction, prior studies have been limited to regional or local scales and focus on daily rather than hourly precipitation. In practice, stakeholders need hourly estimates of both product bias and uncertainty across the U.S. to make informed decisions and support probabilistic modeling applications. To address this gap, we propose a deep learning framework that generates probabilistic bias corrections of the Multi-Radar Multi-Sensor (MRMS) radar QPE across CONUS at hourly-to-daily timescales. Our proposed product error networks learn to correct diverse and event-specific error sources (overshooting, beam blockage, radar outages) by mapping from auxiliary variables to surface observations. Evaluated during 2025 (a full year of test data), our method enhances both deterministic and probabilistic MRMS skill in the West---reducing hourly mean absolute error by 23.2% while improving probability score by 21.4% compared to established probabilistic models. Our results demonstrate that product error networks enhance the real-world utility of gridded radar rainfall products by correcting systematic biases and generating high-resolution uncertainty estimates, information which is currently unavailable in operations.",
+    "similarity_score": 0.749,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.40160v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40160v1"
+  },
+  {
+    "arxiv_id": "2612.40014",
+    "title": "Spikes as Needed: Energy-Efficient and Noise-Robust Distributed Neuromorphic Encoding",
+    "summary": "Scientific sensing tasks such as seismic inversion stream raw waveforms from distributed sensor arrays at rates that saturate the wireless uplink of a centralized workflow. A recent hardware-physics co-guided distributed design closes this bandwidth wall by deploying a compact convolutional neural network (CNN) encoder per edge node, but shifts the binding constraint from communication to per-node energy. Shrinking the CNN on a general-purpose edge CPU does not recover the energy budget: sparsity at the algorithm level cuts latency, not watts. Energy proportionality instead requires a primitive whose output is inherently sparse and a substrate whose power scales with that sparsity. We therefore replace the dense CNN encoder with a spiking neural network of leaky integrate-and-fire neurons that fire only at threshold crossings (spikes as needed) on a neuromorphic substrate charging synaptic operations per spike, not per clock tick. On the 10 OpenFWI benchmarks the SNN encoder retains 94.1% of CNN reconstruction quality at 8.5% average firing rate. On an 8-receiver Loihi 2 deployment the chip running the spike-driven stages consumes 17.7 mJ per inference, about 9x below the matched-receiver Raspberry Pi 5 baseline of 162 mJ (31x in dynamic energy alone); with the host-side stem and readout and the host-neurocore link included, the complete node consumes 48 mJ, 3.4x below the Pi 5 node (5.6x in dynamic energy), at a latency well within the acquisition window. Beyond energy, the same LIF membrane attenuates sensor noise before it can reach the spike threshold, so the encoder surpasses the CNN baseline on all 10 datasets under 10 dB sensor noise. The substrate-agnostic decoder admits any CNN/SNN mix, within a few pp of the all-CNN baseline on easy-to-moderate scenes, enabling both gradual migration across the array and per-window mode switching within a node as field conditions evolve.",
+    "similarity_score": 0.7489,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.NE",
+    "categories": [
+      "cs.NE",
+      "cs.AR",
+      "cs.DC",
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.40014v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40014v1"
+  },
+  {
+    "arxiv_id": "2612.37678",
+    "title": "Source-Relative Conditioning for Learning Solution Operators in Heterogeneous Media",
+    "summary": "A surrogate for a localized source must predict how the entire solution field changes when the source moves. We study how to communicate the source position to a convolutional network that also receives a heterogeneous coefficient field. At each of five resolutions, we map the signed displacement from the source to each feature location into channelwise multipliers. We compare this construction with broadcasting a learned source vector at the same five sites in a quarter-turn equivariant architecture. We train separate models for first-arrival traveltimes and steady heat conduction. When both the OpenFWI velocity family and source region change, relative conditioning reduces mean absolute traveltime error by 35.2% and 22.8% in the two transfer directions, averaged over three training seeds. For heat conduction, a single training seed gives mean relative $L^2$ errors of 6.560% versus 7.407% on familiar correlation lengths and 5.258% versus 5.785% on longer ones. Restricting heat sources to the central region during training leaves large peripheral errors. Moreover, conditioning at five resolutions increases mean heat imbalance relative to conditioning only at the coarsest resolution. These results distinguish the benefits of spatial source information from the effects of source coverage and discrete conservation.",
+    "similarity_score": 0.7482,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.CV",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.37678v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37678v1"
+  },
+  {
+    "arxiv_id": "2612.40568",
+    "title": "An Agentic Framework with Band-Targeted Conditional Diffusion Augmentation for Predicting Episodic Peak Aquifer Recharge Events Critical for Groundwater Sustainability",
+    "summary": "Episodic high-recharge events are critical for replenishing karst aquifers in semi-arid regions, but data-driven models often perform poorly for these events because they are rare and underrepresented in training data. We present the first application of conditional Denoising Diffusion Probabilistic Models (DDPM) for tabular hydrologic data augmentation, generating synthetic recharge samples within upper-tail quantile bands (70-100th percentile). The DDPM framework couples an artificial intelligence (AI) predictor, Extremely Randomized Trees, with physically constrained post-generation filtering. An agentic optimization protocol automates 50 hyperparameter experiments, 15-seed reproducibility tests, and five denoiser-architecture comparisons. We applied the framework to identify high-recharge subbasins across seven basins in the Edwards Aquifer Region of south-central Texas, USA, including basins with frequent zero-recharge conditions and one basin where default augmentation initially failed.",
+    "similarity_score": 0.7479,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.AI",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.40568v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.40568v1"
+  },
+  {
+    "arxiv_id": "2612.39979",
+    "title": "Grid Optimization Foundational Models with Multi-Task Pre-Training",
+    "summary": "Recent research on neural grid optimization has received considerable attention due to the promise of producing solutions of reasonable accuracy at orders-of-magnitude speedup compared to classical methods. The vast majority of prior work in this field considers the classical Optimal Power Flow formulation, though Transmission System Operators (TSOs) have to solve many other optimization problems when planning and operating the grid. This paper explores using multi-task learning techniques to train a foundational grid optimization model. Unlike prior work that attempts to achieve topology generalization, we instead focus on solving multiple different problems while specializing to the topology, operational capabilities, and responsibilities of a particular TSO. We argue that this multi-task-single-operator setting is both more aligned with real-world deployment constraints and results in better performance: results on small and large test cases show that models simultaneously pre-trained on three distinct optimization tasks achieve positive transfer, outperforming equivalent single-task models.",
+    "similarity_score": 0.7476,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "math.OC"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.39979v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39979v1"
+  },
+  {
+    "arxiv_id": "2612.38313",
+    "title": "Discovering Hidden Nanoscale Features with Agent-Reviewed Active Learning Across Heterogeneous Parameter Spaces in Autonomous Microscopy",
+    "summary": "Active learning in autonomous experiments usually relies on a fixed parameter space and model, limiting discovery when important factors lie outside that space. In particular, it is often difficult to incorporate different parameters into a single space or to fuse heterogeneous parameter spaces. To address this limitation, we develop a multimodal learning framework that incorporates multiple heterogeneous parameter spaces into one active-learning loop, in which an LLM reviewer, with optional human input, identifies which parameter space is most informative and changes the model in use accordingly. In an autonomous conductive atomic force microscopy experiment, we integrate structure-based deep kernel learning with coordinate-based Gaussian process regression in the presence of a controlled hidden feature that alters the spectroscopic response without appearing in the structural image. The two models have complementary strengths: structure-based learning captures variations that correlate with surface structure, whereas coordinate-based learning is better at identifying the spatially localized hidden feature, which is unrelated to surface structure. Our results indicate that LLM-reviewed active learning combines these strengths in real time, sampling the hidden feature as well as the structure-relevant regions. The LLM reviewer switches between models as evidence accumulates, shifting toward the model that can discover more, and it records a hypothesis with every decision, so its reasoning can be inspected after the experiment, which is important for mechanistic understanding in self-driving laboratories. By hosting multiple models over different parameter spaces, with an LLM reviewer and human experts steering the strategy, this framework offers a general route to autonomous experiments that are not limited by the parameter space and model chosen at the outset.",
+    "similarity_score": 0.7475,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cond-mat.mtrl-sci"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38313v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38313v1"
+  },
+  {
+    "arxiv_id": "2612.41307",
+    "title": "Fisher-Informed Neural Operators for PDE-Constrained Inversion",
+    "summary": "Scientific inverse problems often require repeated evaluations of high-dimensional PDE forward models, motivating neural surrogates as efficient alternatives to accurate numerical solvers. However, even when a surrogate closely approximates a numerical solver in $L^2$, using it as the forward model can yield highly inaccurate parameter estimates. Here, we study gradient-based minimization of observation error for parameter inversion and propose training neural surrogates using the leading eigenvectors of an amortized Fisher information matrix. The resulting Fisher-informed Neural Operator (FINO) is a derivative-informed neural operator that learns the forward model Jacobian only along directions relevant to maximum likelihood optimization. For computational efficiency, FINO uses randomized SVD to obtain an amortized set of Fisher-information eigenvectors. Our theoretical analysis relates Fisher directions to maximum-likelihood estimate recovery and characterizes how the effective rank of the inverse problem Jacobian enters through spectral truncation and conditioning. We evaluate FINO across seven inverse problems spanning Darcy flow, Navier--Stokes at different Reynolds numbers, Burgers at multiple grid resolutions, and seismic imaging. The results highlight the value of derivative supervision at high effective Fisher rank, where inverse sensitivity spans many parameter directions. On Navier--Stokes at $Re=100$, FINO reduces mean parameter RMSE by $42.8\\%$ relative to FNO trained only with $L^2$ and achieves lower RMSE than all five baselines. Controlled spectral decay experiments support this mechanism, while training set sweeps show that informative supervision directions enable better recovery from fewer training examples. The additional offline cost can be spread across repeated inversions.",
+    "similarity_score": 0.7471,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.AI",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.41307v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.41307v1"
+  },
+  {
+    "arxiv_id": "2612.37660",
+    "title": "Towards Lightweight Federated Distillation via Post-Hoc Out-of-Distribution Detection",
+    "summary": "Federated distillation enables collaborative learning across heterogeneous client models by exchanging soft labels on a shared proxy dataset. Advanced methods employ density-ratio estimators to learn each client's data distribution and filter out-of-distribution (OOD) proxy samples, adding a distribution-learning stage whose cost grows from linear to cubic with the number of samples, overloading resource-constrained edge platforms. We propose Fed-OOD, which applies post-hoc OOD detection to proxy data, removing the distribution-learning stage and reducing the filtering overhead by reusing each client's own outputs. Across model initialization regimes and extreme data and model heterogeneity, Fed-OOD achieves the highest performance in 14 of 20 settings compared to baseline methods, while on-device profiling on an NVIDIA Jetson AGX Orin shows Fed-OOD filtering consumes substantially fewer computational resources than density-ratio estimators. Overall, our results demonstrate that Fed-OOD is a lightweight framework suitable for edge platforms and maintains competitive distillation performance across heterogeneous edge environments.",
+    "similarity_score": 0.7471,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.DC"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.37660v2",
+    "pdf_url": "https://arxiv.org/pdf/2612.37660v2"
+  },
+  {
+    "arxiv_id": "2612.36318",
+    "title": "Guarantees and Assumptions in Data-Driven Cyber-Physical Systems: A Survey",
+    "summary": "Data-driven cyber-physical systems combine physical processes with learned components or uncertainty bounds in a closed loop. In these systems, rigorous guarantees for properties such as safety and stability are established under assumptions on the system, data, and environment by methods across many areas, including control, machine learning, and formal methods. However, prior surveys do not systematically trace how assumptions are used to establish each guarantee. From 3,382 randomized Scopus records (2016-2025), the first 60 eligible publications yield 356 guarantees and 1,072 assumptions. This survey develops multidimensional taxonomies, traces dependencies, evaluates languages for formalizing assumptions, and outlines four open challenges.",
+    "similarity_score": 0.7321,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.36318v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36318v1"
+  },
+  {
+    "arxiv_id": "2612.37420",
+    "title": "Data-Driven Sizing and Network Feasibility of Electric Regional Aircraft",
+    "summary": "Electric propulsion could reduce the environmental impact of short-haul air transport, but the low specific energy of current batteries remains the main obstacle to fully electric aircraft. This study examines how far battery-electric regional aircraft could serve Indian short-haul routes. We use 800 Automatic Dependent Surveillance-Broadcast (ADS-B) flight records from FlightRadar24 to model climb, cruise, and descent duration, cruise altitude, and rate of climb as functions of flight distance. These models give an operational mission for the ATR 72-600, which is compared with its reference mission in conventional and retrofit sizing. The ATR 72-600 and the Dornier 228 are then resized for their reference missions at the cruise range that maximizes the product of range and payload fraction. At a battery specific energy of 715 Wh/kg, an optimistic projection for around 2040, this range is about 549 km for the ATR 72-600 and 404 km for the Dornier 228, and the maximum take-off mass is about 76% and 45% higher than that of the conventional aircraft. With climb and descent included, the two aircraft can fly about 758 km and 477 km. Indian domestic routes shorter than 700 km make up 49% of all routes and carry 36% of the passengers, so many regional routes are within reach.",
+    "similarity_score": 0.7311,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "physics.soc-ph"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.37420v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37420v1"
+  },
+  {
+    "arxiv_id": "2612.39590",
+    "title": "CPS-Aware Robustness Evaluation of Camera Perception in Autonomous Driving",
+    "summary": "Camera-based perception in autonomous driving is a cyber-physical interface whose outputs are consumed by downstream planning and control. The relevance of a perception error to these consumers depends on its magnitude, direction, and operating context. Although existing diagnostics characterize errors in specific settings, it remains unclear how consistently defense gains persist across perception tasks, attacks, defenses, and environmental conditions, and where substantial residual errors concentrate within each task. This paper presents an empirical robustness study of camera perception in autonomous driving from a cyber-physical systems (CPS) perspective, organized by reusable principles for selecting error diagnostics, conditioning variables, and baseline comparisons. We apply them to traffic sign detection, lead vehicle distance estimation, and lane line prediction under stochastic, digital, and physical attacks and four defense families, using real driving data and weather-controlled simulation. We report distance error by range bin, signed distance bias, lane error by prediction horizon, and interaction residuals for weather and attacks. Short-range distance MAE under APGD is 3.7 times the overall value, and fog combined with APGD or CAP produces distance errors beyond the additive baseline. Defense gains vary across attacks and operating conditions, while preprocessing and restoration can introduce systematic distance bias. These findings provide an empirical basis for comparing perception defenses by their residual error profiles and prioritizing operating conditions for downstream controller validation.",
+    "similarity_score": 0.7259,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.39590v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39590v1"
+  },
+  {
+    "arxiv_id": "2612.41403",
+    "title": "Multivariable Post-Training Robustness Inheritance Certification for Neural Network Controllers",
+    "summary": "Neural network controllers can accurately reproduce the nominal closed-loop behavior of conventional controllers, yet behavioral imitation does not ensure preservation of the robustness properties of the original feedback system. This work develops a post-training framework for certifying multivariable robustness inheritance in neural network control. Extending a previously established single-loop formulation, input and output side multiloop balanced-disk robustness channels are derived for frozen local-affine neural controllers in general multiple-input multiple-output (MIMO) feedback systems. The resulting uncertainty representation is embedded in a norm-bounded full-block description, from which a teacher-referenced robustness-inheritance condition is obtained through an Integral Quadratic Constraint (IQC) formulation and an equivalent bounded-real Linear Matrix Inequality (LMI). The proposed certificate provides guaranteed input and output side inherited robustness margins without modifying the trained neural controller. The framework is evaluated on a nonlinear three-tank process using a structured MIMO teacher with decentralized regulation and dynamic decoupling. Component-level and complete neural-controller replacement are considered under batch supervised learning and enhanced scheduled sampling. The results show that controllers with closely matched nonlinear closed-loop behavior can exhibit markedly different levels of inherited multivariable robustness, highlighting the limitations of trajectory-level agreement as an indicator of robustness preservation.",
+    "similarity_score": 0.7259,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.41403v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.41403v1"
+  },
+  {
+    "arxiv_id": "2612.39153",
+    "title": "Exploiting Continuous and Morphological Symmetries for Learning Quadrotor Dynamics",
+    "summary": "Data-driven methods have seen an explosion in popularity for learning the dynamics of real robots, but require an abundance of carefully balanced training data which is often unavailable in practice. Symmetries, both continuous and morphological, offer a powerful prior. We apply continuous spatial and discrete morphological symmetries together to learned quadrotor forward dynamics. Using established quotient reduction and finite-group averaging on a public real-flight benchmark, we reduce attitude error by up to 37% relative to the unconstrained learned baseline, and validate the approach on a real ground robot. We release our code and ground-robot dataset.",
+    "similarity_score": 0.7257,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "cs.LG"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.39153v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39153v1"
+  },
+  {
+    "arxiv_id": "2612.38757",
+    "title": "Reachability-Based Approximation of Control Invariant Sets with Migrating Samples for Control Barrier Function Synthesis",
+    "summary": "Control barrier functions (CBFs) enforce safety in real time through a quadratic-program safety filter. Under input saturation, however, the safety filter remains feasible only if the safe region of the CBF is a control invariant set. The largest such set, the maximal control invariant set (MCIS), is characterized by Hamilton-Jacobi (HJ) reachability through a value function, whose grid-based computation scales exponentially with the state dimension. This letter approximates the MCIS by running the reachability recursion over a few samples whose positions are part of the iteration. The samples migrate along the gradient of the value function estimate, obtained by Gaussian process regression, and come to rest where the HJ equation is satisfied. A CBF is then synthesized by subtracting a constant margin from the value function estimate, to keep its safe region inside the MCIS despite the estimation error. Because this safe region is not guaranteed to be control invariant, randomized verification bounds the fraction of its states that violate a finite-step return condition, with a number of test states independent of the dimension. Simulations on a Dubins vehicle show a more accurate estimate than fixed placements yield, and safe navigation under input saturation.",
+    "similarity_score": 0.7246,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "eess.SY",
+      "math.OC"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38757v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38757v1"
+  },
+  {
+    "arxiv_id": "2612.38404",
+    "title": "UAV-MapVQA: Evaluating Foundation Models on Instance-to-Entity Grounding Question Answering across UAV Imagery and Vector Maps",
+    "summary": "Current aerial perception benchmarks largely evaluate class-level recognition within the image plane, such as detection, counting, and scene understanding, but do not test whether models can ground visual instances to their corresponding real-world entities in a vector map. This capability is critical for UAV applications that rely on vector maps as compact, structured world knowledge for linking observations to semantics, attributes, and spatial context. We introduce UAV-MapVQA, the first benchmark for cross-view instance-level grounding and geospatial reasoning between UAV images and vector maps. The benchmark contains 336K multiple-choice QA pairs generated from 14,000 real-world UAV images collected across 3 countries (USA, China, and Germany) and more than 1,000 km of flights, using an automatic registration and formally verified QA generation pipeline with human validation. It spans eight tasks across four levels. Each question is provided with two alternative representations of the same vector map (a rendered raster map and a structured entity table), enabling controlled study of how map representation affects cross-view grounding and geospatial reasoning. Evaluating 15 foundation models, we find that no zero-shot model exceeds 50% overall accuracy, against 94.8% for humans. Supervised fine-tuning on UAV-MapVQA raises Qwen2.5-VL-32B from 23.0% to 57.2%, surpassing all zero-shot models, yet a large gap to humans remains, and aligning the map to the UAV heading shows that orientation errors propagate into downstream reasoning but explain only part of this gap. Fine-tuning also raises Gemma 3 27B accuracy from 26.9% to 50.8% on Visual and from 30.1% to 48.5% on Tabular. These findings expose major gaps in cross-view instance grounding and map-conditioned geospatial reasoning, establishing UAV-MapVQA as a new evaluation and training resource for map-aware multimodal intelligence.",
+    "similarity_score": 0.7243,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.CV",
+    "categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38404v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38404v1"
+  },
+  {
+    "arxiv_id": "2612.41175",
+    "title": "Strategic UAV Traffic Management For Inter-Operator Systems",
+    "summary": "The growing low-altitude economy makes unmanned aerial vehicle (UAV) operations pivotal to urban mobility, yet sharing airspace among competing operators poses a challenge to commercial privacy. While centralized strategic management ensures flight safety, a single cost model cannot satisfy operators' distinct commercial preferences. This study proposes a two-tier decentralized strategic management aligned with the FAA's concept of operations. Operators plan locally via a cooperative heuristic shaped by their own commercial preferences, while a service provider arbitrates cross-operator conflicts through a rule-based protocol without observing those preferences. In a city-scale simulation with three heterogeneous operators, no uniformly imposed weight profile under centralized management can satisfy all operators, whereas the decentralized one satisfies each. To our knowledge, this is among the first frameworks in which operators generate trajectories under their undisclosed commercial objectives while cross-operator conflicts are blindly arbitrated, thereby bridging engineering feasibility and commercial viability for future UAV traffic management.",
+    "similarity_score": 0.7227,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.MA",
+    "categories": [
+      "cs.MA",
+      "eess.SY"
+    ],
+    "published": "2026-12-24",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.41175v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.41175v1"
+  },
+  {
+    "arxiv_id": "2612.38032",
+    "title": "Towards End-to-End Aerial Robotic Litter Collection",
+    "summary": "Unmanned aerial vehicles (UAVs) and AI now support automated litter detection, yet detection alone does not establish whether litter can be physically collected. This is a problem we term the detection-to-collection gap. This paper proposes a two-stream architecture that links aerial sensing, AI-based detection and geolocation, resource-aware planning, and robotic retrieval, using the IEEE Spatial Web as a shared representation between agents. The architecture is grounded in a pilot study of 2,579 UAV records across 11 localities in Malta and Gozo, a simulated collection scenario in NVIDIA Isaac Lab, and rotor downwash measurements showing that a Matrice-class aircraft displaces lightweight litter from 5 to 6m. We formulate retrieval as an energy-constrained GO/NO-GO decision under human oversight and identify the open problems that will shape the next phase of development.",
+    "similarity_score": 0.7179,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38032v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38032v1"
+  },
+  {
+    "arxiv_id": "2612.38854",
+    "title": "RoboChief: A Highly Dynamic Holonomic Robot Platform for Logistics and Multi-Robot Research",
+    "summary": "This paper presents RoboChief, a compact, affordable omnidirectional ground robot for agile indoor navigation. Existing research platforms that combine holonomic mobility with high speed are often expensive or rely on proprietary hardware. RoboChief instead pairs a three-wheel omnidirectional (Kiwi) drive with commodity components in a modular layout that allows additional sensors and compute to be integrated with little effort. In its default configuration, a Linux Single Board Computer (SBC) running Robot Operating System 2 (ROS 2) directly commands three motor controllers operating brushless motors using Field-Oriented Control (FOC). As an independent case study, we further present a real-time variant that replaces the ROS 2 control path with dedicated real-time firmware on a heterogeneous system-on-chip. The platform is characterised through systematic experiments on trajectory tracking at various velocities, the payload-current-speed operating envelope, and runtime endurance. It reached 8.7 m/s, and acceleration feedforward reduced the mean tracking error at 5 m/s from 30.4 to 8.4 cm. The control stack, the URDF robot descriptions, and a mock hardware interface for software-only experimentation are released as open source, with the hardware design to follow.",
+    "similarity_score": 0.7126,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38854v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38854v1"
+  },
+  {
+    "arxiv_id": "2612.35759",
+    "title": "Development and Field Evaluation of a Single-Antenna RTK-GNSS Navigation System for an Over-the-Row UGV in Cotton Fields",
+    "summary": "Preharvest plastic contamination in cotton fields creates a need for autonomous ground vehicles capable of navigating crop rows and supporting robotic retrieval. This study developed and field-evaluated a single-antenna real-time kinematic global navigation satellite system (RTK-GNSS) navigation framework for a modified over-the-row unmanned ground vehicle (UGV). A controller combining cross-track error (XTE), the lateral deviation from the reference path, with proportional-derivative (PD) feedback, low-pass filtering (LPF), trajectory-derived heading feedback, steering constraints, and an adaptive-speed approach to predefined target positions (waypoints) was implemented. Straight-line guidance was evaluated on nominal 111 m reference paths at commanded speeds of 0.50, 0.75, and 1.00 m/s at Site A (gravel road) and Site B (cotton field). Waypoint navigation was evaluated at 4, 8, and 16 m spacing. The median absolute unfiltered (raw) XTE was 1.2 cm at Site A and 1.1 cm at Site B, with corresponding 95th-percentile errors of 5.5 and 3.5 cm, respectively. The mean radial waypoint acceptance distances, measured from the UGV position when the target was accepted to the commanded waypoint, were 13.8 cm at Site A and 13.5 cm at Site B, consistent with the predefined 15 cm arrival radius. The results demonstrate centimeter-scale RTK-GNSS-referenced lateral tracking and consistent target acceptance under the tested field conditions, providing a navigation foundation for subsequent integration with robotic plastic contaminant retrieval.",
+    "similarity_score": 0.7125,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.35759v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35759v1"
+  },
+  {
+    "arxiv_id": "2612.35882",
+    "title": "Exploration of a New Inter-Limb Coordination Training Paradigm using Socially Assistive Aerial Robots and Humanoid Synthetic Agents",
+    "summary": "Infant contingency learning environments typically use tangible interactive tools that offer a single reward. Aerial robots, capable of dynamic three-dimensional motion, offer the potential for more dynamic, targeted rewards. This paper presents the development and evaluation of a two-stage closed-loop contingency learning framework featuring a Humanoid Synthetic Agent (HSA) and a Socially Assistive Aerial Robot (SA$^2$R). For safety at this stage of testbed development, the HSA performs and adapts kicking patterns in place of an infant, while the SA$^2$R detects changes in these patterns and offers targeted rewards in real time. Evaluation metrics included pattern classification accuracy and the accuracy and latency of the SA$^2$R responses. We first show the advantages and limitations of a heuristic moving-window approach to detect kicking patterns, and study the SA$^2$R response latency. To address accuracy losses for more complex patterns, we present an alternative detection framework based on analytical digital signal processing, which uses Hilbert-based phase extraction and a continuous relative phase to classify the recorded signals sample by sample in offline analysis. Shifting from discrete sign-count logic to an analytic coordination space is shown to improve classification accuracy. To assess generalization, we also consider a learning-based approach and test against data with synthetic noise; both analytical methods degrade gracefully as noise increases. Finally, we apply a synthetic contingency learning paradigm to the HSA, validating both real-time perception and adaptive motor behavior. The work serves as a technical and ethical proof-of-concept that evaluates the feasibility and repeatability of the closed-loop framework in a controlled environment before deployment with a vulnerable population.",
+    "similarity_score": 0.7122,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "cs.HC",
+      "eess.SY"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.35882v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35882v1"
+  },
+  {
+    "arxiv_id": "2612.38689",
+    "title": "IC$^2$: Imagine-Compare-Correct Planning with World Models for Aerial Image-Goal Navigation",
+    "summary": "Aerial image-goal navigation requires a drone to fly to the location where a single goal image was taken. Existing world-model-based methods imagine the future views of many candidate trajectories, score each one against the goal image, and select the best. However, this score compresses the visual discrepancy between the imagined view and the goal image into a scalar, discarding the direction in which the trajectory should be corrected. As a result, these methods must evaluate many candidates to compensate, which leads to heavy computation and high planning latency. To address this limitation, we propose Imagine-Compare-Correct (IC$^2$), which reformulates trajectory planning as discrepancy-guided trajectory correction. Specifically, IC$^2$ imagines a trajectory's endpoint view with a frozen world model, and a lightweight comparator predicts a position and heading correction from its discrepancy with the goal image. This lets IC$^2$ directly use the directional information in the visual discrepancy to correct the trajectory, with very few world-model rollouts. Extensive offline and closed-loop simulation experiments show that IC$^2$ outperforms state-of-the-art methods, improving navigation performance substantially while using more than an order of magnitude fewer world-model rollouts.",
+    "similarity_score": 0.7121,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "cs.CV"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.38689v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.38689v1"
+  },
+  {
+    "arxiv_id": "2612.35837",
+    "title": "MARVEL: Safe and Resilient Multi-Agent Reinforcement Learning under Actuator-Side Attacks",
+    "summary": "Multi-agent reinforcement learning (MARL) enables cooperative decision-making in connected autonomous vehicles (CAVs), yet ensuring safety under actuator-side corruptions remains challenging. While recent advances in safe reinforcement learning integrate control barrier function (CBF)-based safety filtering and reward shaping to encourage policies to internalize safety constraints, extending this paradigm to address resilience against actuator-side attacks remains largely unexplored. We propose MARVEL, a unified framework for resilience-aware cooperative learning and control that integrates attack-resilient control barrier functions (AR-CBFs) into MARL training. MARVEL combines attack-resilient safety filtering with resilience-aware reward shaping to minimize corrective interventions and preserve future maneuver feasibility, encouraging policies to internalize both safety and resilience objectives. Preliminary CARLA highway experiments using only a nominal CBF-QP at runtime suggest that MARVEL reduces collision rates under attack from 18% to 4% and recovery time by 65% compared with filter-only training, while reducing training-time filter interventions from 28.4% to 11.3%. Physical validation on cooperative F1TENTH vehicles is planned.",
+    "similarity_score": 0.7099,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.MA",
+    "categories": [
+      "cs.MA",
+      "cs.LG",
+      "cs.RO"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.35837v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35837v1"
+  },
+  {
+    "arxiv_id": "2612.35951",
+    "title": "Benchmarking Data-Driven Models for Feedback Control of a Soft Fabric-Based Pneumatic Elbow Actuator",
+    "summary": "Soft pneumatic actuators are promising for wearable assistive devices, but their nonlinear dynamics and hysteresis make model-based control challenging. Data-driven models offer a practical alternative to analytical models, yet their predictive accuracy alone does not indicate how well they support feedback control. This work compares autoregressive models with exogenous input (ARX) and Koopman operator-based models within linear quadratic integral (LQI) and model predictive integral (MPCI) controllers, against a proportional-integral-derivative (PID) baseline. All controllers were tuned to a common closed-loop specification and evaluated in setpoint regulation, disturbance rejection, and step tracking experiments on an infant-scale elbow test rig with six fabric-based pneumatic actuators. At matched rise time and overshoot, the model-based controllers required up to $25\\%$ lower root-mean-square (RMS) pressure than PID during setpoint regulation and $7-15\\%$ lower during step tracking, consistent with their effort-penalizing costs. However, PID reached and held the target ($\\pm1.5^\\circ$) in the most tracking steps ($52.8\\%$ over $32.8-41.1\\%$), and no model-based controller recovered from disturbances faster than PID, with MPCI settling roughly three to four times more slowly. Although the ARX model predicted more accurately than the Koopman model over seven steps, neither model performed best across tests; their relative performance depended on the control formulation.",
+    "similarity_score": 0.7094,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "eess.SY"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.35951v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35951v1"
+  },
+  {
+    "arxiv_id": "2612.36147",
+    "title": "Hydrodynamics-Aware Sim-to-Real Direct-Thruster Control for Underwater Robots under Coupled Motion and Flow Disturbances",
+    "summary": "Direct-thruster policies map feedback directly to actuator commands, making physical deployment sensitive to hydrodynamic mismatch, actuator dynamics, and partially observed flow disturbances. We present a sim-to-real direct-thruster policy for six-degree-of-freedom (6-DoF) underwater trajectory tracking. The policy conditions on recent state--action history and is trained with a computational-fluid-dynamics-informed relative-flow model, measured actuator dynamics, progressive dynamics randomization, and temporal command regularization. We evaluate the policy on a physical eight-thruster vehicle in eight held-out conditions comprising two trajectories, two reference speeds, and two flow settings. Across these conditions, the policy reduced position root-mean-square error by 24.1--57.4\\% relative to a tuned fixed-gain proportional--integral--derivative (PID) baseline. Every trajectory--flow pair showed a larger absolute reduction at 0.25m/s than at 0.10m/s. In the recorded physical ablations, removing temporal history or dynamics randomization reduced completion in high-demand conditions, whereas removing command regularization increased temporal command variation. These results demonstrate direct-thruster sim-to-real tracking across coupled motion and spatially nonuniform flow using a single learned policy.",
+    "similarity_score": 0.7092,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.36147v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36147v1"
+  },
+  {
+    "arxiv_id": "2612.39465",
+    "title": "Rethinking Terminal Conditions in Model Predictive Control with Lean Verification",
+    "summary": "Recursive feasibility and cost descent are basic guarantees of model predictive control (MPC). The classical terminal condition, which requires a terminal control law, is sufficient but not necessary for these guarantees. We define the feasible descent property as recursive feasibility and cost descent from every admissible input sequence, up to an arbitrarily small cost margin. We introduce a family of horizon conditions, each sufficient for the feasible descent property. Each horizon condition requires that extending a given horizon by one step does not increase the optimal value at states reachable in a given number of steps. The classical terminal condition implies all the horizon conditions. The family includes a weak terminal condition that does not require a terminal control law. For standard MPC, we show which horizon condition is necessary and sufficient. If MPC commits to inputs of the previous plan and re-optimizes the other inputs, a stronger horizon condition is necessary and sufficient. We determine all implications between the horizon conditions. All theorems are proved in LeanMPC, the first library dedicated to MPC theory in the Lean 4 proof assistant.",
+    "similarity_score": 0.7083,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY"
+    ],
+    "published": "2026-12-23",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.39465v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.39465v1"
+  },
+  {
+    "arxiv_id": "2612.36236",
+    "title": "Flight-Aware Pricing for Voltage Stability Margin Support in Low-Altitude Aircraft Charging Networks",
+    "summary": "An electric aircraft can sometimes recharge at several vertiports after a flight. An inexpensive charging site may also be electrically weak, so the choice of site can reduce the loadability margin of a distribution feeder. We study how a distribution system operator can price this effect while leaving charging decisions to the fleet operator. The grid operator estimates the sensitivity of the loading margin to charging and reactive power at each site. The fleet operator schedules replenishment subject to flight windows, route alternatives, and inverter limits. In a four-vertiport benchmark, pricing active power, reactive support, and reserved inverter capacity raises the minimum estimated margin from 0.9146 to 1.1577, above the target of 1.08, while meeting all task energy requirements. On a 33-bus feeder, the fleet moves about 58\\% of its charging demand to stronger sites under an active-power price signal. The resulting margin is 0.7381, compared with 0.6488 for fixed sites under the same price. Across 39 selected stress cases, the one-cut and adaptive two-cut pricing procedures meet the margin target in 9 and 29 cases, respectively.",
+    "similarity_score": 0.7082,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "cs.GT"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.36236v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.36236v1"
+  },
+  {
+    "arxiv_id": "2612.37382",
+    "title": "Data-Driven Model-Free Robust Performance Refinement of Dual-Stage Hard Disk Drive Controllers",
+    "summary": "This letter presents an algorithm for dual-stage hard disk drive (HDD) controller refinement using a data-driven, model-free zeroth-order framework. Specifically, the closed-loop sensitivity is iterated upon to approach and meet prescribed performance requirements through modification of the controller modes. Robust stability to actuator uncertainty is primarily enforced by a novel phase constraint on the factorized controller-plant system, while staying within feasible HDD actuator limits. This refinement framework is tested using a benchmark dual-stage HDD data set in four distinct control refinement scenarios, where each test is performed 100 times in parallel to address the framework's stochasticity. Over all scenarios, an average of 13.75% of these parallel trials achieved target convergence prior to reaching the prescribed terminal computation limits, which is indicative of the algorithm's ability to locate feasible refined controller design candidates. The results demonstrate that all successfully refined controllers meet their prescribed modified sensitivities, respectfully, and that the algorithm can adequately reallocate control effort with tuning as needed.",
+    "similarity_score": 0.7074,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "math.OC"
+    ],
+    "published": "2026-12-22",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.37382v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.37382v1"
+  },
+  {
+    "arxiv_id": "2612.35927",
+    "title": "Attack-Resilient Control of Autonomous Ground Vehicles Under Malicious FDI Attacks",
+    "summary": "This paper introduces a new concept of resilient control Lyapunov function based quadratic program (RCLF-QP) framework that guarantees stabilization for nonlinear autonomous ground vehicles (AGVs) that may be subjected to a broad class of cyber attacks, including exponentially unbounded false data injection (EU-FDI) attacks on their control to input (C2A) channels. The proposed framework extends the standard robust CLF methodology and integrates a compensation term into the Lyapunov decrease condition with online real-time adaptation. This framework guarantees resilient stability, convergence, and operation without prior knowledge of the attack bounds, while the resulting controller enforces the decrease condition. A rigorous Lyapunov analysis establishes that the resulting closed-loop system guarantees resilient stability and convergence, with tracking errors remaining uniformly ultimately bounded (UUB) under a wide range of time-varying and unbounded FDI attacks.",
+    "similarity_score": 0.7067,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY"
+    ],
+    "published": "2026-12-21",
+    "notified_date": "2026-12-28",
+    "entry_id": "http://arxiv.org/abs/2612.35927v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.35927v1"
   }
 ]
