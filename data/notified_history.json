@@ -1250,5 +1250,640 @@
     "notified_date": "2026-12-28",
     "entry_id": "http://arxiv.org/abs/2612.35927v1",
     "pdf_url": "https://arxiv.org/pdf/2612.35927v1"
+  },
+  {
+    "arxiv_id": "2612.50131",
+    "title": "Localizing Numerical Failure Modes in Large Language Model-Based Fault Diagnosis for Predictive Maintenance: A Step-Level Evaluation Across Models",
+    "summary": "Large language models (LLMs) are increasingly proposed as diagnostic assistants in industrial automation, yet their ability to execute deterministic physical rules remains insufficiently evaluated at the reasoning-step level. This study addresses fine-grained fault diagnosis using the AI4I 2020 benchmark dataset, covering five machine failure modes with differing arithmetic complexity. We propose a five-stage waterfall verification framework: rule coverage, value extraction, computation, threshold comparison, and diagnostic compilation, to identify the earliest source of diagnostic errors in generative models. Two cost-effective models, GPT-4o-mini and Gemini 2.5 Flash, are evaluated under four progressively augmented prompt conditions; Llama 3.3 70B and GPT-5.6 Luna provide cross-model validation under the rules-only condition. Diagnostic errors are mainly confined to the computation stage and follow an arithmetic complexity gradient. Failure patterns are model-specific: GPT-4o-mini exhibits variable truncation, omitting computation operands in 54.45% of power-failure calculations, whereas Llama 3.3 70B exhibits formula-punting, returning unevaluated expressions in 68.9% of responses. Neither pattern is observed in Gemini 2.5 Flash or GPT-5.6 Luna. Adding SHAP feature attributions produces statistically significant but directionally inconsistent diagnostic changes in GPT-4o-mini, while no significant effect is found for Gemini 2.5 Flash. Self-reported confidence does not reliably track computational correctness. Schema sensitivity varies by fault type. Finally, an external calculator eliminates computation errors for GPT-4o-mini, though errors remain at threshold comparison. These findings show that model-specific process evaluation can improve generative AI reliability in industrial diagnostic workflows.",
+    "similarity_score": 0.8113,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "published": "2026-12-31",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.50131v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.50131v1"
+  },
+  {
+    "arxiv_id": "2612.45444",
+    "title": "Data-Efficient Forecasting for Compressed Air Systems: Retraining Instead of More Data",
+    "summary": "Compressed air is a widely used but energy-intensive utility in industry, making demand forecasting an important lever for energy efficiency and intelligent system control. In addition to enabling smarter compressor scheduling, short-term forecasts support the integration of compressed air energy storage as a buffer in flexible manufacturing environments. This study investigates how retraining strategies improve forecast robustness and reduce reliance on large historical datasets. Using two real-world industrial datasets, we benchmark three representative forecasting models: Ridge regression, ExtraTreesRegressor, and LSTM, across different forecast horizons, training data volumes, and retraining frequencies. Our findings show that retraining is essential for maintaining accuracy even when training data is significantly reduced. Weekly retraining allows complex models to preserve performance despite reductions of up to 90 percent in dataset size, thereby reducing both data and computational demands. This also enables earlier model deployment without long data collection phases. The results provide practical guidance for implementing forecasting systems under industrial constraints and support efficient integration of predictive control in compressed air systems.",
+    "similarity_score": 0.7959,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "eess.SY"
+    ],
+    "published": "2026-12-28",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.45444v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.45444v1"
+  },
+  {
+    "arxiv_id": "2612.47238",
+    "title": "Precision-Aware Training of Binary-Weight Classifiers on Coupled-Oscillator Ising Chips",
+    "summary": "Coupled-oscillator Ising chips have been developed as compact, low-power CMOS solvers for combinatorial optimization, yet their native quadratic energy over $\\pm 1$ spins also maps directly to squared-error training of binary-weight models. Leveraging this equivalence, we present PrecIsing, an on-board training system pairing a TSMC 28 nm CMOS coupled-oscillator Ising chip with a field-programmable gate array (FPGA) to train 45-weight binary linear classifiers. The primary obstacle is coefficient precision: the chip accepts only 29 integer levels per coefficient, whereas data-derived correlations reach magnitudes in the hundreds, causing nearest rounding to collapse most couplings to $\\pm 1$ and degrade accuracy. To overcome this limit, the FPGA draws random training subsets on board, computes feature correlations, and applies multiplier-free stochastic rounding so that each scaled coefficient is preserved in expectation; ensemble voting across models then reduces the variance introduced by rounding. On held-out images of two MNIST digit-pair tasks (3 vs. 5 and 4 vs. 9), 96 chip-trained models match software straight-through estimator (STE) training within 0.8 percentage points while training over 900$\\times$ faster and with five orders of magnitude less energy than STE on a six-core CPU once pre-extracted features are loaded.",
+    "similarity_score": 0.7939,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.ET",
+    "categories": [
+      "cs.ET",
+      "cs.AR",
+      "cs.LG"
+    ],
+    "published": "2026-12-29",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.47238v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.47238v1"
+  },
+  {
+    "arxiv_id": "2612.46933",
+    "title": "Neural Network Programming Across Architectures and Modalities",
+    "summary": "A trained neural network contains many high-level functions that are difficult for humans to implement through conventional programming. A general mechanism for people to understand, extract, and invoke these functions directly has long been lacking. We propose a method for programming neural networks that uses techniques including unsupervised concept discovery and unpaired semantic alignment to help people understand a network's internal computations, construct new programs, and extend what the network can do. In robotics, a model trained only on individual skills used this method to perform two composite tasks unseen during training with a 94% success rate and no parameter updates. We discovered and invoked high-level functions within a world model, including one that determines whether a gripper is holding an object. When scenes changed, we used auxiliary visual observations to modify internal propositions, raising task success on LIBERO-Plus from 45.69% to 77.32%. In physical dynamics, simply combining a high-level function with binary search gave the model a new ability to compute the minimum force required to tip an object over. We also obtained promising results in audio, financial time series, and other domains. Building on these findings, we implemented NFunc, a neural network programming system that provides a common programming interface and runtime for describing, encapsulating, invoking, and composing neural functions. People can independently extract, invoke, and combine high-level functions within neural networks to give them capabilities beyond their training objectives. This opens a line of research into how AI capabilities can grow beyond increases in model scale.",
+    "similarity_score": 0.7853,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.RO"
+    ],
+    "published": "2026-12-29",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.46933v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.46933v1"
+  },
+  {
+    "arxiv_id": "2612.50230",
+    "title": "Reproducibility and Model Evaluation Practices in Machine Learning Research on Building Energy Systems",
+    "summary": "Machine learning (ML) is widely used in research on building energy systems, but little is known about reproducibility and model evaluation practices in this field. Using a structured checklist, we assessed a stratified random sample of 215 journal articles published between 2017 and 2026 that applied supervised ML to building energy systems. Only 4% of articles openly shared their source code, 4% shared their own data, and 2% shared both. None of the nine code repositories provided instructions for reproducing the reported results. Although 59% of articles compared the proposed method with another statistical or ML model, only 6% included a naïve baseline. Uncertainty in individual model performance was reported in 19% of articles, uncertainty in performance differences in 1%, and a statistical test of performance differences in 3%. We found little evidence of systematic differences between open-access and closed-access articles. Journals should require authors to share data, code, and supporting documentation wherever possible and to report appropriate baseline comparisons and uncertainty estimates.",
+    "similarity_score": 0.7823,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-31",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.50230v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.50230v1"
+  },
+  {
+    "arxiv_id": "2612.50087",
+    "title": "UniFlow-IAD: A Unified Multimodal Model for Industrial Anomaly Detection, Grounding, and Generation",
+    "summary": "A scratch interrupts the grain of wood. Finding the scratch and repairing it both require knowing how the grain should continue; deciding whether and where to intervene requires semantic understanding of the part. We connect both capabilities inside UniFlow-IAD, a single permanently merged pixel-flow model adapted on SenseNova-U1.5-8B-MoT strictly from public source categories with no target-domain training images or test-time weight switching. For inspection, we ask the generator to repair and to preserve the same noisy image given identical normal references; the pixelwise distance between its one-step predictions yields a symmetric counterfactual generative flow (CGF) map before any edit is made. For editing, the understanding branch interprets the request, grounds defects, and gates localized multi-step flow trajectories without modifying unrelated regions. Across four held-out industrial benchmarks, one model reaches 79.48% four-suite macro I-AUROC without external encoders (with frozen DINOv2-L, gated fusion reaches 82.28% I-AUROC and additive fusion achieves 36.20% P-AP), leads target-free defect synthesis on MVTec U-13 and VisA All-12, tops MMAD-BBox (32.96% ACC@0.5) while preserving MMAD-MCQ 4K (77.12%), ties 13B interactive routing (94.33%) with 0/224 false edits, and achieves selective multi-defect repair (+11.24 pp vs. shifted masks, 97.25% non-target retention). Project page: https://chihaya-anon-chan.github.io/UniFlow-IAD/",
+    "similarity_score": 0.7804,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.CV",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "published": "2026-12-31",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.50087v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.50087v1"
+  },
+  {
+    "arxiv_id": "2612.49166",
+    "title": "MFAD: model-factory machine sounds for anomaly detection and identification under day-to-day drift",
+    "summary": "Unsupervised acoustic anomaly detection is usually benchmarked on single machines recorded under conditions that may differ between normal and anomalous data. We present MFAD, a dataset of a model factory line with four devices -- a conveyor, a vacuum evaporator and two spray units -- in a soundproof room, recorded simultaneously by three directional microphones and a four-channel 360-degree microphone. MFAD contains 2730 files (390 takes per channel, 29 GB) covering normal operation, one anomalous device running alone, one anomalous device running with the others, and two simultaneous anomalies (13 pairs), for eight anomaly types, with per-file metadata and recording dates. Comparing normal recordings of the same device made on the same day and five to seven weeks apart, we find that machine tones shift by a median of about 1-4 dB and by up to 11 dB between days, against 0.1-0.8 dB within a day. We therefore provide a benchmark in which normal and anomalous recordings are at most one day apart, together with a drift control of normal recordings made weeks later. With autoregressive features, one-class SVMs reach frame-level ROC-AUCs of 0.74-0.89 on the directional microphones; a quantum fidelity kernel with the standard ZZ feature map is never significantly better than the RBF kernel. Conveyor speed faults are detected on every channel and belt-tension faults on one, but spray-nozzle faults are not, while the same detectors flag 80-95% of the windows of a normal spray-unit recording made five weeks later. Replacing the AR features by MFCCs raises the AUCs to 0.79-0.94 but makes the detectors flag that later-day normal recording on all seven channels, so feature choice trades detection against day sensitivity. For anomalies with all devices running, which were recorded on other days, we give cross-day reference results.",
+    "similarity_score": 0.7803,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "quant-ph",
+    "categories": [
+      "quant-ph",
+      "cs.SD",
+      "physics.data-an"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.49166v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.49166v1"
+  },
+  {
+    "arxiv_id": "2612.50484",
+    "title": "Analytical redundancy and the fundamental limits of fault detection: An information-theoretic perspective",
+    "summary": "A physical constraint can hold under both normal and faulty operation. How much diagnostic information can a detector recover from such constraints? We require a residual to have the same distribution at every legitimate state and to preserve an exact feasibility check. We split label entropy into four contributions. They measure what feasibility reveals, what the residual adds, what the remaining measurements add and what remains uncertain. For a classifier that uses the residual, we separate three sources of excess logarithmic loss. They arise from the restriction on residuals, the chosen residual and the predicted probabilities. We also show why counting independent constraints cannot determine their diagnostic value.",
+    "similarity_score": 0.7798,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-31",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.50484v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.50484v1"
+  },
+  {
+    "arxiv_id": "2612.47275",
+    "title": "Sparse by design: block preconditioners for gated extreme learning machines",
+    "summary": "Extreme learning machines (ELMs) reduce the training of a physics-informed network for a linear differential problem to a single linear least-squares problem. The resulting matrix is dense and ill-conditioned, hence difficult to solve: a dense factorization costs the cube of the number of features, and iterative solvers stall. In this work, we show that multiplying the neurons by the functions of a flat-top partition of unity, called gates, makes the feature matrix sparse, and that its blocks naturally supply the preconditioners. Moreover, on uniform cells, in any dimension and for any activation, every block of the Gram matrices of the features and of their derivatives is a power of the cell size times one of finitely many reference blocks, which in one dimension form a block-Toeplitz matrix. We further analyse preconditioners built from local singular value decompositions. We show that plateau blocks bound the spectrum from below; block Jacobi bounds it from above and makes the preconditioned normal equations banded, so that they are solved directly at linear cost; an additive Schwarz method on overlapping patches of gates has a condition-number bound that is computed once from reference configurations and holds for every number of cells. Gating does not systematically improve accuracy; what it provides is a better structure and a natural preconditioner to accelerate the computations.",
+    "similarity_score": 0.7778,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "math.NA",
+    "categories": [
+      "math.NA",
+      "cs.LG"
+    ],
+    "published": "2026-12-29",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.47275v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.47275v1"
+  },
+  {
+    "arxiv_id": "2612.47737",
+    "title": "Lightweight Deep Learning for Wind Power Forecasting: An Efficient Decoupled Spatio-Temporal Adaptive Network",
+    "summary": "Accurate wind power forecasting is essential for improving the efficiency, reliability, and stability of modern power grids, enabling better scheduling, load balancing, and renewable energy integration. However, existing deep learning models face critical challenges in practical deployment: (1) underutilization of spatial dependencies among turbines, (2) difficulty in modeling non-stationary temporal dynamics, and (3) high computational cost, which limits use in remote or resource-constrained wind farms. To address these issues, we propose DSTA-Net, a lightweight and efficient deep learning framework tailored for wind power forecasting. DSTA-Net introduces a Decoupled Intrinsic-Dynamic Representation Learning (DIDRL) mechanism to separately model intrinsic spatial-temporal patterns and dynamic fluctuations. Additionally, we incorporate a lightweight WindCode module that compresses representations and enables fast inference, significantly reducing computational overhead. Extensive experiments on real-world wind farm data demonstrate that DSTA-Net achieves state-of-the-art forecasting accuracy while using only 4% of the FLOPs and 35% of the latency compared to existing leading models. These results highlight its strong potential for real-time, on-site deployment in engineering applications.",
+    "similarity_score": 0.7776,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.47737v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.47737v1"
+  },
+  {
+    "arxiv_id": "2612.49254",
+    "title": "Explainable Machine Learning for Non-Technical Loss Detection in Power Systems",
+    "summary": "Non-Technical Losses (NTLs), such as electricity theft or metering irregularities, remain a persistent challenge for power distribution systems, leading to substantial financial losses and operational inefficiencies. In this study, we extend previous work on NTL detection by incorporating explainable machine learning (ML) techniques and evaluating emerging model architectures. Using a real-world dataset from the Hellenic Electricity Distribution Network Operator (HEDNO), we perform an in-depth analysis of consumption data collected from traditional meters. Beyond conventional models, we evaluate the potential of modern transformer-based architectures in capturing complex sequential trends in consumption. A key novelty of this work lies in its focus on explainability: we integrate Shapley values and Permutation Importance to interpret model predictions, offering actionable insights to utility providers and domain experts. Our experimental results demonstrate that ensemble models, particularly CatBoost, achieve strong performance in detecting NTLs, with confirmed NTL cases accounting for over 60% of the highest-risk customers when the number of customers inspected equals 10% of the number of confirmed NTL cases. Furthermore, we show that comparable predictive performance can be maintained using a reduced set of carefully selected features, enhancing both efficiency and explainability.",
+    "similarity_score": 0.7753,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "eess.SY"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.49254v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.49254v1"
+  },
+  {
+    "arxiv_id": "2612.47137",
+    "title": "uFedProto: Unsupervised Prototype Based Federated Learning for Non-IID Load Forecasting",
+    "summary": "Accurate energy load forecasting is essential for the reliable and cost-effective operation of modern power systems. The increasing availability of energy consumption data from distributed sources, such as smart meters and IoT devices, offers opportunities to improve forecasting accuracy. However, aggregating sensitive data for centralized model training raises privacy concerns. Federated learning (FL) addresses this challenge by enabling model training across distributed clients without sharing raw data. Nevertheless, heterogeneity in client data distributions often leads to slow convergence and degraded generalization. Recent federated prototype learning methods have demonstrated strong predictive performance and improved communication efficiency under non-IID data distributions by exchanging class-level prototypes rather than full model updates. However, these approaches rely on discrete class labels, preventing their application to energy load forecasting, a regression problem with continuous outputs. This paper proposes uFedProto, a federated supervised energy load forecasting approach with unsupervised prototype learning under non-IID data distributions. uFedProto learns global prototypes without forecasting targets and aligns local representations with shared global prototypes through a contrastive regularization loss, enabling representation alignment for regression tasks. Extensive experiments on three real-world energy datasets show that uFedProto consistently outperforms state-of-the-art FL methods across multiple backbone architectures, remains effective under model heterogeneity, and reduces communication overhead. Through reduced communication overhead and support for heterogeneous devices, uFedProto enables scalable and sustainable FL deployment across diverse edge environments.",
+    "similarity_score": 0.7721,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-29",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.47137v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.47137v1"
+  },
+  {
+    "arxiv_id": "2612.45550",
+    "title": "Machine Learning-Based Day-Ahead Renewable Curtailment Forecasting",
+    "summary": "The growing integration of renewable energy resources into power systems has led to more frequent occurrences of renewable generation curtailment. Accurate, day-ahead curtailment forecasts can support operational planning and market decisions, but their usefulness depends on being generated prior to market closure, using only information available at forecast issuance. This study investigates the extent to which machine learning methods can directly forecast day-ahead renewable generation curtailment events using publicly accessible power-system, market, calendar and weather information, with application to the California Independent System Operator (CAISO). We formulate the curtailment forecasting task as a rolling-window classification problem, defining a curtailment event as hourly curtailed generation exceeding a prespecified fraction of total scheduled generation. Prior to market closure (10:00 a.m. on the day before delivery for CAISO), 24 hourly curtailment predictions are generated for the following day (00:00-23:00) using only information available at forecast issuance. Statistical, ensemble, and deep learning classifiers are trained on publicly accessible generation, load, price, weather, and calendar data from CAISO. A full year of out-of-sample testing shows that tree-and ensemble-based models achieve accuracy above 90%, outperforming threshold-based policies that compare system load and generation levels.",
+    "similarity_score": 0.7706,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "stat.ML",
+    "categories": [
+      "stat.ML",
+      "cs.LG",
+      "eess.SY"
+    ],
+    "published": "2026-12-28",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.45550v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.45550v1"
+  },
+  {
+    "arxiv_id": "2612.47858",
+    "title": "ADAPTIVE: Geometry-Aware Compression for Offline Distillation",
+    "summary": "In offline distillation, we run the teacher once and reuse its predictions across training runs. Storing those predictions can take hundreds of gigabytes. Which information must we retain to preserve what the student learns? We introduce ADAPTIVE, a geometry-aware compression method for offline distillation. With a fixed output layer, we show how the student's token vectors determine the gradient error caused by compression and derive a sharp bound on the change in training-loss differences between checkpoints. ADAPTIVE uses this geometry to choose which tokens to retain and how to divide storage across positions. At 12 bytes per position on Qwen2.5-1.5B, ADAPTIVE reduces predictive divergence from full distillation by 77% relative to Renormalized Top-4, the strongest of three sparse baselines tested. On Qwen2.5-0.5B, it outperforms both Top-4 with student tail and systematic sampling at half the storage. We further show how to correct errors that point in a common direction across positions. On Pythia-1B, reserving just 2.3% of the budget for a single shared vector reduces divergence 20.7-fold relative to uncorrected ADAPTIVE. These results show how the geometry of the student's learning signal can guide the compression of teacher predictions.",
+    "similarity_score": 0.7657,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.47858v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.47858v1"
+  },
+  {
+    "arxiv_id": "2612.51042",
+    "title": "Peacodec: Automatic Compressor Discovery with AI",
+    "summary": "Scalable learning for AI and sensing poses new challenges for efficient storage and transfer that existing approaches fail to fully address. We present Peacodec, an open-source tool with which AI agents automatically discover compressors. Provided with representative data from a target modality, a rate-fidelity specification, and a time budget, Peacodec guides an agent to discover an expert-level compressor. The Multi-Session Recursive Self-Improvement (MS-RSI) workflow enables efficient accumulation of knowledge without ever-growing input context. Our evaluation spanning nine datasets, five rate-fidelity specifications, and four agents shows that Peacodec's best compressors outperform the strongest baseline on every task, in 3 h runs costing about $10 each. They reduce NMSE by 6.5-27.9 dB on sensing data and bitrate by 13.5-75.8% on scientific data, and surpass expert-designed media codecs such as JPEG XL and the Opus Audio Codec. We envision Peacodec helping researchers with future dataset exchange at scale, compressor design, and agent benchmarking. The code and website are at https://peacodec-site.pages.dev/.",
+    "similarity_score": 0.7642,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.AI",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "2026-12-31",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.51042v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.51042v1"
+  },
+  {
+    "arxiv_id": "2612.48106",
+    "title": "Certified Deep Large-Margin SVDD for Robust Anomaly Detection",
+    "summary": "Anomaly and novelty detectors are often deployed in settings where accidental input perturbations can have costly consequences. This becomes even more challenging when the perturbations are intentional and of a \"worst-case\" nature. We develop worst-case robustness certification for Deep Large-Margin Support Vector Data Description (DLM-SVDD), which scores an input by its squared distance from a learned center in a kernel feature space. We certify the existing DLM-SVDD scoring and decision rule, and we add a training objective that targets the certified AUROC and gives a small further gain. To the best of our knowledge, our work is the first deterministic robustness certification of a sphere-based detector for semi-supervised anomaly detection, where a small number of labeled anomalies are used during training. In particular, by combining the geometry behind the decision-making of DLM-SVDD with a certified bound on how much the input representation can move under input perturbations, we compute, for each input, a radius within which its prediction is guaranteed to remain unchanged. We also extend the guarantee from individual predictions to the overall ranking of normal and anomalous samples, and analyze how tight the certificates are. Experiments on Fashion-MNIST, CIFAR-10, and CIFAR-100 show that certified DLM-SVDD gives higher certified AUROC than the certified one-class detector OCSDF and a semi-supervised variant of it on CIFAR-10 and CIFAR-100, and matches the semi-supervised variant on Fashion-MNIST. Certified DLM-SVDD also gives higher certified AUROC than post-hoc median smoothing on all three datasets.",
+    "similarity_score": 0.7633,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.CR"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.48106v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.48106v1"
+  },
+  {
+    "arxiv_id": "2612.48724",
+    "title": "AIGENT: AI Governance Enforcement via Non-Invasive Classification of Machine Learning Workloads",
+    "summary": "Recent artificial intelligence regulations increasingly set legal obligations on governance-relevant properties of machine learning workloads. Determining these properties is particularly challenging in cloud and high-performance computing infrastructures, where virtual machines and containers conceal workload semantics from the host. To address this challenge, we propose AIGENT, a non-invasive, operator-side framework that infers workload phase, type, task, model, and combined model-task categories using only host-level telemetry collected outside the virtualisation boundary. By combining feature selection via Extra Trees with temporal modelling using Gaussian Processes, Long Short-Term Memory networks, Transformer networks, and convolution-augmented Transformer (Conformer) networks, we demonstrate that host-visible telemetry contains sufficient information to distinguish these workload properties reliably. Our evaluation shows that the Conformer classifier achieves 99.84% accuracy and 99.83% weighted F1 for coarse-grained type classification (large language model (LLM) vs. non-LLM), 97.62% accuracy for fine-grained model-task classification, and an inference latency of $\\approx 1.5$ ms per input sequence. Beyond regulatory verification, classification-aware scheduling reduces aggregate workload execution time by 3.59% compared with the average random-placement baseline on a high-performance cluster testbed. These results demonstrate the feasibility of privacy-preserving, real-time inference of governance-relevant machine learning workload properties, providing a practical foundation for AI governance and workload-aware infrastructure management.",
+    "similarity_score": 0.7626,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG",
+      "cs.CY",
+      "cs.DC"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.48724v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.48724v1"
+  },
+  {
+    "arxiv_id": "2612.46278",
+    "title": "Data Poisoning That Accelerates Hardware Fatigue in Data-Centric Robot Learning",
+    "summary": "Robot learning pipelines increasingly rely on large-scale demonstration data aggregated from diverse sources, where task success is often the primary criterion for data validation and filtering. However, successful demonstrations can still encode physically costly execution patterns. We show that this creates a safety blind spot, where policies can complete tasks while systematically incurring hidden physical burden. To study this failure mode, we introduce Fatigue Injection, a diagnostic data-poisoning method that injects small, structured perturbations into successful demonstrations during data collection, targeting physical execution costs rather than task behavior. We quantify the resulting burden using cumulative fatigue damage and operating energy, two hardware-aware metrics that expose physical costs hidden behind successful executions. Across simulation and real-world manipulation tasks, policies trained on poisoned data achieve success rates comparable to clean baselines while incurring substantially higher cumulative fatigue damage and energy costs, with fatigue damage exceeding 100 times that of clean policies at preserved success rates. Notably, this effect persists under partial poisoning and across diverse policy architectures, and is only partially mitigated by simple inference-time smoothing and only partially detected by generic data-inspection baselines. Together, these results show that task success alone is an insufficient quality gate for safe robot learning, motivating hardware-aware auditing of execution-level dynamics and physical burden in demonstration data to support safe real-world deployment.",
+    "similarity_score": 0.7621,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "cs.AI",
+      "cs.CR"
+    ],
+    "published": "2026-12-29",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.46278v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.46278v1"
+  },
+  {
+    "arxiv_id": "2612.49269",
+    "title": "Markov Perfect Industry Dynamics with Deep Learning",
+    "summary": "Dynamic oligopoly models are central to assessing how competition and government policies shape the evolution of market structure. Their empirical application, however, has been constrained by the computational complexity of solving Markov perfect equilibrium in industries with many heterogeneous firms. We develop a deep learning method that exploits the ability of neural networks to learn equilibrium value and policy functions across industry states while preserving the information structure and strategic environment of the original equilibrium. In the canonical quality ladder model, our method accurately approximates equilibria in industries with hundreds of firms in minutes. We use the scalability of our method to revisit two economic questions. First, how much information about their competitors do firms need to track to make nearly optimal investment decisions? We find that detailed information about the distribution of competitors remains valuable even in industries with 200 firms. Second, we revisit the welfare implications of carbon pricing in the U.S. cement industry. Extending the analysis of Fowlie et al. (2016) to all 20 regional markets preserves their ranking of alternative carbon policies while increasing the estimated aggregate loss in domestic economic surplus by about a half.",
+    "similarity_score": 0.7612,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "econ.GN",
+    "categories": [
+      "econ.GN",
+      "cs.LG"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.49269v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.49269v1"
+  },
+  {
+    "arxiv_id": "2612.50688",
+    "title": "LaMPlace: Learning to Optimize Cross-Stage Metrics in Macro Placement",
+    "summary": "Machine learning techniques have shown great potential in enhancing macro placement, a critical stage in modern chip design. However, existing methods primarily focus on online optimization of intermediate surrogate metrics that are available at the current placement stage, rather than directly targeting the cross-stage metrics, such as the timing performance, that measure the final chip quality. This is mainly because of the high computational costs associated with performing post-placement stages for evaluating such metrics, making the online optimization impractical. Consequently, these optimizations struggle to align with actual performance improvements and can even lead to severe manufacturing issues. To bridge this gap, we propose LaMPlace, which Learns a Mask for optimizing cross-stage metrics in macro placement. Specifically, LaMPlace trains a predictor on offline data to estimate these cross-stage metrics and then leverages the predictor to quickly generate a mask, i.e., a pixel-level feature map that quantifies the impact of placing a macro in each chip grid location on the design metrics. This mask essentially acts as a fast evaluator, enabling placement decisions based on cross-stage metrics rather than intermediate surrogate metrics. Experiments on commonly used benchmarks demonstrate that LaMPlace significantly improves the chip quality across several key design metrics, achieving an average improvement of 9.6%, notably 43.0% and 30.4% in terms of WNS and TNS, respectively, which are two crucial cross-stage metrics that reflect the final chip quality in terms of the timing performance.",
+    "similarity_score": 0.7609,
+    "profile_name": "Scientific and Industrial ML",
+    "primary_category": "cs.LG",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "2026-12-31",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.50688v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.50688v1"
+  },
+  {
+    "arxiv_id": "2612.44496",
+    "title": "Breaking the Loop: A Cross-Layer Security Evaluation of Spiking UAV Autonomy",
+    "summary": "Spiking neural networks are increasingly used for drone perception and control because neuromorphic hardware promises low power consumption and low latency. However, most security evaluations of SNNs focus on isolated classifiers, leaving unclear how attacks affect the mission-level behavior of autonomous drones. We address this gap through a closed-loop security evaluation of a simulated quadrotor whose perception, state estimation, navigation, and control are all implemented using SNNs. We evaluate 56 attacks across three attack classes, using 17,910 flights and pairing each attacked flight with an unattacked twin in the same environment. Generic attacks on learned models are the most effective, achieving a mean best attack success rate (ASR) of 0.84, compared with 0.48 for physical attacks and 0.12 for SNN-specific attacks. The control-loop timing, rather than the neuronal time constants, determines delay tolerance, as delays shorter than one 20.8 ms control tick rarely cause mission failure, whereas delays of two ticks cause every mission to fail despite a 13.5-fold variation in neuronal time constants. The spiking state estimator further amplifies errors by up to 4.9$\\times$, while slow position drift causes 61% of missions to fail without triggering an alarm under monitors calibrated to a 5% false-alarm rate. These findings show that securing spiking UAVs requires protecting learned-model integrity, enforcing data-path timing constraints, and detecting errors that propagate through the control loop, rather than focusing exclusively on spike-level behavior.",
+    "similarity_score": 0.7824,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.CR",
+    "categories": [
+      "cs.CR",
+      "cs.RO"
+    ],
+    "published": "2026-12-28",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.44496v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.44496v1"
+  },
+  {
+    "arxiv_id": "2612.45453",
+    "title": "Physics-Informed Randomly Masked Observers for CBF-Based UAV Control Under Continuous Measurement Loss and Model Mismatch",
+    "summary": "Control barrier function (CBF) safety filters provide a computationally efficient approach to enforcing safety in unmanned aerial vehicles (UAVs). However, model mismatch arising from actuation delays and external disturbances can cause estimation errors to accumulate during continuous measurement loss (i.e., blackouts), reducing the effectiveness of CBF-based safety filters. In practice, the next measurement may arrive too late to prevent a collision. We propose PiRaMO, a physics-informed observer that compensates for unknown model mismatch even in the absence of new measurements. Our approach effectively combines a physics prior derived from the nominal dynamics with a recurrent network that estimates the state residual from earlier measurements and control inputs. We train PiRaMO with random blackout masking to maintain accurate state estimates throughout blackouts of varying onset and duration. Simulations show that PiRaMO achieves the highest overall safe completion rate and generalizes to delays and crosswinds beyond the training range. Trained solely in simulation, PiRaMO safely completes 14 of 15 real-world flights under wind disturbances.",
+    "similarity_score": 0.7758,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "cs.RO"
+    ],
+    "published": "2026-12-28",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.45453v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.45453v1"
+  },
+  {
+    "arxiv_id": "2612.45235",
+    "title": "Topological Precariousness Index: Identifying Structurally Fragile Architectures at Design Time Using May-Wigner Stability Theory",
+    "summary": "The design phase is where architectural fragility is created, yet conventional performance metrics for cyber-physical systems cannot reveal it: a design that satisfies all mission requirements may simultaneously reside near a topological tipping point at which a small perturbation in system connectivity cascades into widespread failure. This paper introduces the Topological Precariousness Index (TPI), a scalar fragility measure derived from May--Wigner random-matrix stability theory applied to the mechatronic dependency graph of a UAV design. TPI quantifies how close a design's graph topology lies to the critical connectivity threshold beyond which systemic instability becomes probable, independently of nominal performance. We derive closed-form expressions for TPI from design-database primitives and validate the framework across two large UAV datasets: the open AircraftVerse parametric dataset and designs produced by multi-objective genetic algorithm optimization over a diverse mission space. Analysis of both datasets reveals that TPI is structurally orthogonal to all optimized performance dimensions, that evolutionary optimization under performance pressure systematically suppresses topological diversity, and that the entire AircraftVerse design database is bounded within a narrow precariousness band determined analytically by the near-tree topology constraint. A quadrant-based second-stage screening methodology is proposed that combines TPI with performance scores to identify designs that are structurally precarious despite satisfying performance objectives, enabling risk-informed architectural selection beyond what performance optimization alone can reveal.",
+    "similarity_score": 0.7707,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "cs.LG"
+    ],
+    "published": "2026-12-28",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.45235v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.45235v1"
+  },
+  {
+    "arxiv_id": "2612.45623",
+    "title": "Carving out Control Code: Automated Identification of Control Software in Autopilot Systems",
+    "summary": "Cyber-physical systems interact with the world through software controlling physical effectors. Carefully designed controllers, implemented as safety-critical control software, also interact with other parts of the software suite, and may be difficult to separate, verify, or maintain. Moreover, some software changes, not intended to impact control system performance, do change controller response through a variety of means including interaction with external libraries or unmodeled changes only existing in the cyber system (e.g., exception handling). As a result, identifying safety-critical control software, its boundaries with other embedded software in the system, and the way in which control software evolves could help developers isolate, test, and verify control implementation, and improve control software development. In this work we present an automated technique, based on a novel application of machine learning, to detect commits related to control software, its changes, and how the control software evolves. We leverage messages from developers (e.g., commit comments), and code changes themselves to understand how control software is refined, extended, and adapted over time. We examine three distinct, popular, real-world, safety-critical autopilots -- ArduPilot, Paparazzi UAV, and LibrePilot to test our method demonstrating an effective detection rate of 0.95 for control-related code changes.",
+    "similarity_score": 0.7707,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.SE",
+    "categories": [
+      "cs.SE",
+      "eess.SY"
+    ],
+    "published": "2026-12-28",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.45623v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.45623v1"
+  },
+  {
+    "arxiv_id": "2612.43051",
+    "title": "A Native MATLAB Toolkit for the Robolink CoDrone EDU: Serial Protocol Driver, Flight Interface, and Mission Planner",
+    "summary": "Small programmable quadcopters are widely used in engineering education, yet both classroom mini-drone families officially supported by MathWorks The Parrot minidrones and the Ryze Tello series---have been discontinued. The Robolink CoDrone EDU is an actively produced classroom quadcopter officially supported only in Blockly and Python, with MATLAB listed as unsupported. This paper presents a native, toolbox-free MATLAB toolkit that controls the CoDrone EDU directly over the USB serial link of its Smart Controller without a Python bridge. The toolkit consists of a serial protocol driver (\\code{CoDroneEDU}), a manual flight interface with live telemetry and logging (\\code{CoDroneApp}), a mission planner (\\code{CoDroneMission}), and a connection diagnostic (\\code{CoDroneDiagnose}). The planner compiles constrained English commands, interactive waypoints, and six parametric patterns into one command format, rejects unrecognized text, and adds host-side altitude hold, obstacle avoidance, and command recording. The driver identifies the controller by USB vendor ID (\\code{0x0483}), runs a handshake covering six diagnostic outcomes, and conditionally switches non-relaying controllers to \\code{LINK} mode. The paper also documents the serial protocol recovered from the vendor's publicly distributed Python library. Hardware-free verification against an emulated Smart Controller uncovered six defects; after correction, all 30 command paths matched the vendor library byte for byte, all 8 connection scenarios returned the expected verdict, and the parser passed all 93 regression phrases. Hardware operation is demonstrated qualitatively; quantitative flight evaluation is left to future work.",
+    "similarity_score": 0.7697,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-26",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.43051v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.43051v1"
+  },
+  {
+    "arxiv_id": "2612.47515",
+    "title": "DeSimplex: Uncertainty-Aware Runtime Assurance Architecture for Learning-Enabled Autonomy",
+    "summary": "Learning-enabled autonomy achieves strong empirical performance but can violate safety constraints under uncertainty in real-world. We present Data-enabled Simplex (DeSimplex), a runtime assurance architecture that supervises a learned policy with an uncertainty-aware autonomy stack. Within this stack, chance-constrained planning accounts for perception uncertainty through a belief calibrated from data, while robust control handles bounded disturbances in the dynamics. Feasibility of the resulting optimization problem provides a safety certificate for the stack's next control input and defines the region in which the stack can take over. The decision logic allows the learned policy to operate beyond this conservative region when a safe return can be certified, and a safety margin governs when the policy may resume control after an intervention. Under the stated assumptions, we prove that DeSimplex preserves recoverability and satisfies a prescribed collision-risk bound at each step without requiring a safety proof for the learned policy. In simulation and hardware experiments on ground navigation, aerial navigation, and contact-rich manipulation, DeSimplex reduced the rate of collisions or external flight-safety interventions by 86-100% relative to the learned policy alone. Mean completion time on successful trials was 12-51% shorter than with the uncertainty-aware stack alone.",
+    "similarity_score": 0.7656,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.47515v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.47515v1"
+  },
+  {
+    "arxiv_id": "2612.45502",
+    "title": "Co-Regulated Hierarchical Reinforcement Learning for Uncrewed Aircraft System Swarms",
+    "summary": "Deploying decentralized control strategies for outdoor multi-agent Uncrewed Aircraft Systems (UASs) is challenging due to timing variations, packet loss, and computing resource limitations. In this work we address robustness to these conditions through a novel co-regulated control strategy that varies the periodicity of control inputs and communication with other agents. Co-regulation is applied to a decentralized hierarchical controller consisting of a global component governing inter-group coordination to multiple targets while a local component governs intra-group coordination of the agents as they progress to the target of interest. The control gains are \"gain scheduled\" according to current conditions while a cyber controller schedules the control and communication tasks for execution based on swarm performance. The control gains are found via reinforcement learning and the entire algorithm is deployed on a swarm consisting of 7 custom agents. Our results show the impact of rethinking swarming algorithms with computation and communication resource limitations in mind and indicate we can provide exceptional swarm control utilizing fewer resources while also improving the quality of service for an onboard, anytime collision avoidance algorithm.",
+    "similarity_score": 0.7622,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-28",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.45502v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.45502v1"
+  },
+  {
+    "arxiv_id": "2612.47499",
+    "title": "Is Control a Solved Problem in Aerial Robotics? A History of Design and Control, from the Quadrotor of 1907 to the Golden Decade of Multirotors, Today and Beyond",
+    "summary": "The quadrotor is often introduced as a child of the twenty-first century. It is older than the helicopter that we all know: it lifted a person in 1907, it was abandoned, and it came back almost a century later as a toy and then as the most common robot in aerial robotics research. This work tells that history by following two threads that are usually separated, the design of the machine and its control. The guide is a small lateral force that appears when a flying machine produces a moment. In helicopters and tail-sitters this force creates zero dynamics that are not asymptotically stable. It was neglected in the approximate models of the 1990s, it is zero by design in the quadrotor, and it was brought back on purpose, as an independent input, in the fully actuated multirotors of the last decade. Along the way I reconstruct how the first robotic quadrotors were built between 2002 and 2011, using the publications of the time and the direct testimony of three of the people who built them, and I revisit the episode of the accelerometer, a sensor that worked for years for a reason that most of its users had not understood. The story arrives at an open question of today, what the redundancy of the most recent machines is really for. The question in the title receives an answer only at the end, and it depends on the machine, on the task and on the assumptions.",
+    "similarity_score": 0.7604,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "cs.RO"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.47499v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.47499v1"
+  },
+  {
+    "arxiv_id": "2612.49248",
+    "title": "Longitudinal Flight-Control Testing of a Fixed-Wing Vehicle Using Predictive Cost Adaptive Control",
+    "summary": "Autopilots for fixed-wing aircraft are typically designed based on linearized aerodynamic models consisting of stability and control derivatives obtained from wind-tunnel testing. The resulting local controllers are then pieced together using gain scheduling. For applications where the aerodynamics are unmodeled, the present paper proposes an autopilot based on predictive cost adaptive control (PCAC). As an indirect adaptive control extension of model predictive control, PCAC uses recursive least squares (RLS) with variable-rate forgetting for online, closed-loop system identification. At each time step, RLS-based system identification updates the coefficients of an input-output model whose order is specified by the user. For MPC, the receding-horizon optimization is performed by solving a quadratic program at each iteration. The present paper experimentally investigates the performance of PCAC for fixed-wing aircraft without using any prior aerodynamic model or offline data collection.",
+    "similarity_score": 0.7598,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "math.OC",
+    "categories": [
+      "math.OC",
+      "eess.SY"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.49248v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.49248v1"
+  },
+  {
+    "arxiv_id": "2612.49425",
+    "title": "Generalization Across Reference Sequences in Transformer-Based Quadrotor Motor Control",
+    "summary": "Vision-language-action (VLA) models are gaining increasing attention in aerial robotics. In existing approaches, these models can interpret visual observations and natural language instructions to generate reference waypoints, while a separate autopilot handles stabilization and trajectory tracking. In this letter, we investigate the capability of a lightweight Transformer, a fundamental building block of VLA models, to perform low-level quadrotor control as a first step toward a unified navigation and flight control architecture. Through imitation learning, the Transformer learns from a Koopman-based model predictive controller (KQ-LMPC) to directly generate individual motor thrust commands. Closed-loop simulations demonstrate that the proposed controller achieves centimeter-level tracking accuracy on previously unseen trajectories while producing smoother motor commands than the expert. Furthermore, the Transformer exhibits superior generalization capabilities compared with a similarly sized multilayer perceptron when the number and temporal distribution of reference waypoints differ from those encountered during training. Finally, a controlled ablation study highlights the contribution of learned cross-attention to trajectory tracking accuracy.",
+    "similarity_score": 0.759,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "cs.LG",
+      "eess.SY"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.49425v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.49425v1"
+  },
+  {
+    "arxiv_id": "2612.48236",
+    "title": "Multirate Observer-Based Transverse Feedback Linearization for Quadrotor Path Following",
+    "summary": "Dynamically extended transverse feedback linearization (TFL) addresses the coupled translational and rotational dynamics of quadrotors through a single nonlinear feedback law. Its onboard implementation is particularly challenging when position measurements are available at a considerably lower rate than that required for feedback. In this paper, we exploit the structure of the translational dynamics to design a lightweight six-state observer that reconstructs position and velocity between successive position measurements using the available thrust and attitude information. We derive explicit observer gains and establish sufficient conditions for exponential convergence of the nominal estimation error under time-varying measurement intervals. For constant-speed progression, we establish nominal invariance and local uniform exponential attraction of the augmented path-following manifold under suitable conditions. We also derive intersample estimation-error bounds and an ultimate bound on the distance from the prescribed path under measurement noise and plant disturbances. The transverse guarantees extend to alternative progression laws. We demonstrate the proposed approach through firmware-in-the-loop simulations and flight experiments on a Crazyflie~2.1 Brushless. We implement the coupled TFL law onboard without a separate attitude controller. In the circular flights with moving-target regulation and faster closed-loop poles, the quadrotor completed each maneuver using the observer. With the same lead compensation, feedback using held measurements triggered a safety hand-back in each flight. Open-source code and detailed results are available at https://gradslab.github.io/multirate-tfl/.",
+    "similarity_score": 0.7587,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY",
+      "cs.RO",
+      "math.OC"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.48236v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.48236v1"
+  },
+  {
+    "arxiv_id": "2612.50437",
+    "title": "EdgeVPS: A Satellite-Image-Aided Edge Visual Positioning System for GNSS-Denied Flight",
+    "summary": "Navigating without global navigation satellite system (GNSS) updates is challenging during takeoff and landing. At low altitudes, downward-facing cameras cover little ground. Tilting a fisheye camera forward extends coverage but increases viewpoint mismatch with satellite imagery. EdgeVPS renders satellite views from the estimated camera pose, selecting tiles by image scale and camera footprint. Our dense-to-sparse distillation method transfers MINIMA-RoMa predictions to LightGlue through quality-weighted soft assignments, preserving sparse inference onboard. A verified homography assigns map coordinates to existing visual-inertial odometry tracks. Covariance intersection fuses subsequent observations without maintaining state-landmark cross-covariances. These updates constrain drift between successful registrations. On the hard subset of GeoVINS-TD, distillation raised MINIMA-LightGlue's 20-m localization success rate from 22.6% to 82.4%. Compared with GeoVINS, EdgeVPS reduced median backend time per call by 51.1% and mean per-sequence 3-D position root-mean-square error by 20.0% on GeoVINS-TD and 55.8% on MUN-FRL. The compact map reduced peak resident memory by 58.3%. On an RK3588 rated at 6 trillion operations per second, EdgeVPS delivers 10-Hz estimates with asynchronous 1-Hz registration requests. In a flight replay, map updates began about 20 m above takeoff. After one position and heading fix, the flight controller used EdgeVPS from takeoff to landing without switching to GNSS.",
+    "similarity_score": 0.7471,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-31",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.50437v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.50437v1"
+  },
+  {
+    "arxiv_id": "2612.48130",
+    "title": "ESDF-Conditioned Local Control Flows for 3D UAV Path Planning",
+    "summary": "Local UAV planning requires a controller to explore alternative ways around an obstacle and adapt each maneuver to the observed geometry. A learned distribution of controls can propose several maneuvers, but scoring them for clearance cannot recover a detour absent from the candidate set. We investigate whether local distance measurements can improve the pro- posals themselves during generation. Our planner learns a conditional flow over acceleration sequences and evaluates the predicted path of each candidate during flow integration. It com- bines the gradient of a Euclidean signed distance field with multiscale probes that estimate a preference for motion along the obstacle surface. A regularized least-squares solve translates these displacements into acceleration updates that account for their cumulative effect on future positions. Across 900 simulated tasks, joint geometric conditioning and correction increased completion from 857 to 892 cases relative to a flow planner that used distances only for scoring. The improvement came from fewer failures to reach the goal within the time limit.",
+    "similarity_score": 0.7401,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-30",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.48130v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.48130v1"
+  },
+  {
+    "arxiv_id": "2612.42298",
+    "title": "Steering to Arrive on Time: Time-Aware Guiding Vector Fields",
+    "summary": "Many missions require a robot to reach a destination at a prescribed time and heading, and a team to arrive simultaneously. This is hard when speed is not a control input: a fixed-wing drone cruises at an efficient airspeed while the wind changes its ground speed. Only steering can then regulate the arrival time. On a straight path to the destination, any deviation delays the robot, whereas a deviation from a curved path can also make it arrive earlier. Guiding vector fields (GVFs) provide reactive path following but carry no notion of time. This paper presents time-aware GVFs, whose time-to-go is the remaining streamline length divided by the nominal speed. A spatial layer takes a family of fields with curved streamlines and a common final heading, and selects the field whose time-to-go at the initial position equals the prescribed time. A temporal layer reduces timing errors due to disturbances or inaccurate data by steering the robot across the streamlines, towards shorter or longer ones. We prove that a robot flying at the nominal speed meets any feasible arrival time with the prescribed heading. This holds under ideal heading control, and for unicycles whose initial heading is aligned with the field. A team agrees on its arrival time through a max-consensus before the mission and arrives simultaneously in nominal conditions. In flight, a consensus on the times-to-go does not increase the disagreement among the robots. Simulations with up to 100 fixed-wing drones, with and without wind, illustrate these results and their limits.",
+    "similarity_score": 0.7396,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "eess.SY"
+    ],
+    "published": "2026-12-25",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.42298v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.42298v1"
+  },
+  {
+    "arxiv_id": "2612.50065",
+    "title": "Residual Actuator-Target Reinforcement Learning for Flapping-wing Vehicle",
+    "summary": "Flexible forward flight of a finless bird-scale flapping-wing vehicle is a hard control problem: the open-loop gait trims at a single nose-down attitude, pitch and yaw are statically unstable, yaw can only be produced by asymmetric wing motion, and every actuator is a periodic servo whose effect depends on when within the stroke it acts. We propose \\emph{residual actuator-target reinforcement learning}, a joint-level controller: a policy running at \\SI{50}{Hz} adds bounded corrections directly to the servo targets (flap and twist of each wing, elevator) of a \\SI{5}{Hz} open-loop gait.",
+    "similarity_score": 0.737,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-31",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.50065v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.50065v1"
+  },
+  {
+    "arxiv_id": "2612.50522",
+    "title": "Real-Time Minimal Risk Maneuver Planning for Autonomous Driving on Embedded Hardware",
+    "summary": "Runtime failures in motion planning pipelines remain a critical challenge for the safe operation of the Autonomous Driving (AD) system. While runtime safeguarding and Online Verification (OV) approaches can detect invalid or missing planning outputs, they typically remain passive and do not provide an active response once a fault is detected. This paper presents an embedded backup planning system that combines runtime supervision with active Minimal Risk Maneuver (MRM) planning. The proposed system executes independently of the nominal AD stack on dedicated embedded hardware running a Real-Time Operating System (RTOS). A Supervisor continuously monitors incoming trajectories and detects invalid outputs or timing violations. Upon fault detection, a sampling-based fallback planner generates a safe maneuver. Our system is integrated into a state-of-the-art open-source AD framework based on ROS 2. Experimental results demonstrate reliable execution of safety-oriented MRMs, including controlled evasive maneuvers, with minimal execution-time jitter and a bounded worst-case planning runtime on embedded real-time hardware.",
+    "similarity_score": 0.7324,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO"
+    ],
+    "published": "2026-12-31",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.50522v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.50522v1"
+  },
+  {
+    "arxiv_id": "2612.47123",
+    "title": "Generalisation of monocular altitude estimation from nadir UAV images across flight sessions: an evaluation with laser rangefinder labels",
+    "summary": "A single nadir image could give an unmanned aerial vehicle its height above the surface, but published accuracies mostly come from the flights used for training. We collected 20,640 images in 18 flight sessions over Cappadocia, Türkiye, labelled them with the on-board laser rangefinder and tested a vision transformer on sessions excluded from training. At new places in familiar sessions its mean absolute percentage error is 7.4%, against 47.8% for a constant set to the training median. On eight unseen sessions near 300 m the error is 9.5-11.1% and the constant is better (7.5-8.0%); adding three of them to training lowers the error on the other five to 8.1%, still above the constant. With two sessions spanning 66-569 m held out, the model reaches 10.0% and 16.4%, the constant 43.3% and 51.8%. Images convey coarse height to new flights, but a scale error that varies between flights prevents finer estimates.",
+    "similarity_score": 0.7278,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.CV",
+    "categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "published": "2026-12-29",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.47123v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.47123v1"
+  },
+  {
+    "arxiv_id": "2612.46016",
+    "title": "Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation",
+    "summary": "Most vision-language-action (VLA) models for aerial navigation are trained by behavioral cloning. At each decision step, these methods supervise the model only on the action the expert executed, making limited use of the local navigation intent implicit in the expert's subsequent trajectory and the scene geometry captured by synchronized observations. We propose Patch2Fly, a framework for dense action supervision. Using camera geometry, we map each image patch in the front and downward views to a patch action consisting of a fixed-length 3D displacement and the corresponding yaw rotation. This mapping establishes a one-to-one correspondence between visual tokens and candidate flight actions. During training, we construct a Progress Map from a lookahead point on the expert trajectory and a Clearance Map from synchronized depth observations. Together, these maps supervise both task progress and collision risk for every candidate action in the field of view. At inference, the model takes only the two RGB views and a language instruction and predicts both maps and the probability of arrival in parallel in a single forward pass. A controller then makes closed-loop decisions subject to field-of-view and clearance constraints. On the Seen, Unseen Object, and Unseen Map splits of UAV-Need-Help, Patch2Fly achieves closed-loop navigation success rates of 77.79%, 74.88%, and 59.29%, respectively, with the last rising to 66.18% after clearance scale calibration. Patch2Fly achieves the highest success rates among the imitation learning methods trained solely on offline expert demonstrations.",
+    "similarity_score": 0.7256,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.CV",
+    "categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "published": "2026-12-29",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.46016v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.46016v1"
+  },
+  {
+    "arxiv_id": "2612.44873",
+    "title": "S2S-Tune: Bridging Numerical Closed-Loop Signals and Control Knowledge for Explainable Tuning of Model Reference Adaptive Control",
+    "summary": "Decades of research and engineering practice in model reference adaptive control (MRAC) have yielded substantial knowledge about interpreting system behavior and improving control performance. However, relating this knowledge, largely expressed in natural language, to numerical closed-loop signals still relies heavily on human expertise. This paper proposes a Signals-to-Semantics framework (S2S-Tune) that automatically generates natural language interpretations and tuning advice for improving MRAC performance. The central idea is to use natural language as a common representation of observed system behavior and existing control knowledge. Specifically, control-performance operators extract numerical facts from closed-loop signals, and these facts are subsequently organized into a hierarchical semantic representation. A pretrained large language model then generates a natural language description of system behavior and a corresponding query for retrieving relevant control knowledge. Performance improvement advice is generated from the retrieved knowledge after its applicability is assessed against numerical facts and design information. A nonlinear simulation validates the ability of S2S-Tune to interpret system behavior and provide appropriate tuning advice. Physical experiments on a DC motor further demonstrate that S2S-Tune can accurately describe the control phenomena reflected in the closed-loop signals and support a gain adjustment that reduces the root-mean-square (RMS) tracking error by 88.7%.",
+    "similarity_score": 0.7249,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "eess.SY",
+    "categories": [
+      "eess.SY"
+    ],
+    "published": "2026-12-28",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.44873v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.44873v1"
+  },
+  {
+    "arxiv_id": "2612.45080",
+    "title": "In-Space Servicer Reinforcement Learning Locomanipulation: Simulation Training and Ground Testing",
+    "summary": "Space robotic assembly and servicing are crucial capabilities for creating and maintaining in-space infrastructure for sustained operations on-orbit and for exploration of other celestial bodies such as the Moon. There is flight heritage for space robotic assembly/servicing, but largely these operations have been in conjunction with astronaut operational time and ground support through teleoperation. This paper explores training reinforcement learning policies in simulation to control an example servicing spacecraft's free-flying motion and robotic manipulation in parallel. These policies are experimentally evaluated using a planar free-flying servicer platform on a ground testbed, with performance compared against classical control methods.",
+    "similarity_score": 0.7223,
+    "profile_name": "Control Systems / Avionics",
+    "primary_category": "cs.RO",
+    "categories": [
+      "cs.RO",
+      "cs.AI",
+      "eess.SY"
+    ],
+    "published": "2026-12-28",
+    "notified_date": "2027-01-01",
+    "entry_id": "http://arxiv.org/abs/2612.45080v1",
+    "pdf_url": "https://arxiv.org/pdf/2612.45080v1"
   }
 ]
